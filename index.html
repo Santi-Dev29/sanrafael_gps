@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B1320">
+<meta name="description" content="Guía turística de San Rafael, Mendoza: dónde comer, dormir, bodegas y excursiones. Reservá directo por WhatsApp.">
+<title>San Rafael GPS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E0612F'/%3E%3Cpath d='M7 30 L16 14 L21 22 L25 16 L33 30Z' fill='%23fff'/%3E%3Ccircle cx='28' cy='10' r='3.5' fill='%23FFD98A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="lib/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#explorar" aria-label="San Rafael GPS, inicio">
+    <span class="marca-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#E0612F"/><path d="M7 30 L16 14 L21 22 L25 16 L33 30Z" fill="#fff"/><circle cx="28" cy="10" r="3.5" fill="#FFD98A"/></svg></span>
+    <span class="marca-txt">San Rafael <b>GPS</b></span>
+  </a>
+  <nav class="nav-top" aria-label="Secciones">
+    <a href="#explorar" data-v="explorar" data-t="explorar">Explorar</a>
+    <a href="#mapa" data-v="mapa" data-t="mapa">Mapa</a>
+    <a href="#guardados" data-v="guardados" data-t="guardados">Guardados</a>
+  </nav>
+  <div class="ajustes">
+    <a class="btn-sumate" href="#sumate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="sumaLocal">Sumá tu local</span></a>
+    <div class="pildora" role="group" aria-label="Idioma"><button id="lES" aria-pressed="true">ES</button><button id="lEN" aria-pressed="false">EN</button></div>
+    <div class="pildora" role="group" aria-label="Moneda"><button id="mARS" aria-pressed="true">$</button><button id="mUSD" aria-pressed="false">US$</button></div>
+    <a class="btn-panel" href="#panel" title="Panel de locales"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Panel</span></a>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- ===================== EXPLORAR ===================== -->
+  <section class="vista" id="v-explorar" data-vista="explorar">
+    <div class="hero" id="hero">
+      <svg class="hero-arte" id="heroArte" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c1"/><stop offset=".6" class="c2"/><stop offset="1" class="c3"/></linearGradient>
+          <linearGradient id="hRio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FD3CB"/><stop offset="1" stop-color="#0B7F86"/></linearGradient>
+          <radialGradient id="hSol"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#FFD98A" stop-opacity=".7"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1440" height="640" fill="url(#hCielo)"/>
+        <g id="hEstrellas"></g>
+        <g class="capa" data-p=".08"><circle id="hSolC" cx="1080" cy="170" r="190" fill="url(#hSol)"/><circle id="hSolD" cx="1080" cy="170" r="58" fill="#FFF1C4"/></g>
+        <g class="nubes"><path class="nube n1" d="M0 0 q20 -26 48 -10 q18 -24 46 -4 q30 -8 34 14Z" fill="#fff" opacity=".7" transform="translate(180 120)"/><path class="nube n2" d="M0 0 q20 -26 48 -10 q18 -24 46 -4 q30 -8 34 14Z" fill="#fff" opacity=".55" transform="translate(760 80) scale(1.4)"/></g>
+        <g class="capa" data-p=".16">
+          <path class="andes" d="M0 640 L0 330 L90 270 L160 300 L250 210 L330 270 L420 190 L520 260 L600 220 L700 150 L790 240 L880 200 L980 250 L1060 180 L1160 250 L1250 205 L1340 260 L1440 230 L1440 640Z"/>
+          <path d="M250 210 L228 232 L244 230 L252 240 L262 228 L272 232Z M420 190 L398 214 L414 210 L424 222 L434 208 L446 214Z M700 150 L672 180 L690 176 L702 190 L714 174 L730 182Z M1060 180 L1036 206 L1052 202 L1062 214 L1074 200 L1086 206Z M1250 205 L1230 226 L1246 222 L1254 232 L1264 220 L1274 224Z" fill="#fff" opacity=".9"/>
+        </g>
+        <g class="capa" data-p=".26">
+          <path class="meseta" d="M0 640 L0 380 L120 360 L180 390 L300 370 L380 400 L520 380 L620 410 L760 390 L880 420 L1000 395 L1140 420 L1260 398 L1440 410 L1440 640Z"/>
+        </g>
+        <g class="capa" data-p=".38">
+          <path class="roca1" d="M0 640 L0 350 L70 340 L110 380 L180 392 L230 440 L300 470 L340 520 L380 640Z"/>
+          <path class="roca2" d="M0 640 L0 450 L90 470 L150 520 L230 560 L260 640Z"/>
+          <path class="roca1" d="M1440 640 L1440 330 L1360 344 L1310 380 L1240 396 L1190 440 L1110 470 L1070 520 L1030 640Z"/>
+          <path class="roca2" d="M1440 640 L1440 440 L1350 466 L1290 520 L1210 560 L1180 640Z"/>
+          <g class="estratos" stroke="#000" stroke-opacity=".09" stroke-width="3"><path d="M0 390 L160 410 M0 420 L200 440 M0 480 L180 510 M1440 380 L1280 400 M1440 420 L1250 440 M1440 470 L1300 500"/></g>
+        </g>
+        <g class="capa" data-p=".5">
+          <path d="M640 640 C 600 600, 700 560, 650 520 S 600 460, 700 430 L 760 430 C 690 470, 760 500, 735 535 S 700 600, 800 640Z" fill="url(#hRio)"/>
+          <path class="ola" d="M660 600 q 30 -10 50 4 M680 540 q 24 -8 40 4 M700 470 q 18 -6 30 2" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g class="alamos" id="hAlamos"></g>
+        </g>
+        <g class="aves"><path class="ave a1" d="M0 0 q8 -8 16 0 q8 -8 16 0" stroke="#2B1B24" stroke-width="3" fill="none"/><path class="ave a2" d="M0 0 q6 -6 12 0 q6 -6 12 0" stroke="#2B1B24" stroke-width="2.5" fill="none"/></g>
+      </svg>
+      <div class="hero-txt">
+        <p class="saludo" id="saludo">Buenas tardes</p>
+        <h1 data-t="heroT">Descubrí San Rafael</h1>
+        <p class="hero-sub" data-t="heroS">Bodegas, cañones, ríos y los mejores lugares para comer y dormir.</p>
+        <div class="buscador" id="buscador">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" autocomplete="off" aria-label="Buscar" aria-controls="sugerencias" placeholder="¿Qué buscás?">
+          <button class="buscar-ir" id="qIr" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="sugerencias" id="sugerencias" role="listbox"></div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+        <a class="hero-cta" href="#sumate"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v10h14V10M9 20v-6h6v6"/></svg></span><span><b data-t="ctaT">¿Tenés un local en San Rafael?</b><small data-t="ctaS">Aparecé en la guía y recibí consultas por WhatsApp</small></span><span class="fl">→</span></a>
+      </div>
+    </div>
+
+    <section class="banda">
+      <div class="cab-sec"><h2 data-t="cats">¿Qué tenés ganas de hacer?</h2></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="banda">
+      <div class="cab-sec"><div><h2><span class="punto-vivo"></span><span data-t="abiertoCerca">Abierto ahora</span></h2><p data-t="abiertoCercaS"></p></div><a class="ver-todo" href="#guia" data-abiertos data-t="verTodo">Ver todo</a></div>
+      <div class="carrusel" id="cAbiertos"></div>
+    </section>
+
+    <section class="banda oscura" id="bDest">
+      <div class="cab-sec"><div><h2 data-t="destacados">Destacados</h2><p data-t="destacadosS"></p></div><div class="flechas"><button data-mover="cDest" data-dir="-1" aria-label="Anterior">‹</button><button data-mover="cDest" data-dir="1" aria-label="Siguiente">›</button></div></div>
+      <div class="carrusel grande" id="cDest"></div>
+    </section>
+
+    <section class="banda">
+      <div class="cab-sec"><div><h2 data-t="gratisT">Escapadas gratis</h2><p data-t="gratisS"></p></div></div>
+      <div class="carrusel" id="cGratis"></div>
+    </section>
+
+    <section class="banda" id="guia">
+      <div class="cab-sec"><div><h2 data-t="todos">Toda la guía</h2><p><span data-t="todosS"></span> <button class="link" id="bComo" data-t="comoT">Cómo ordenamos</button></p></div></div>
+      <div class="filtros" id="filtros">
+        <div class="chips" id="chips"></div>
+        <div class="filtros-fila">
+          <button class="tog" id="fAbierto" aria-pressed="false"><span class="punto-vivo"></span><span data-t="abiertoAhora">Abierto ahora</span></button>
+          <label class="sel"><span data-t="cercaDe">Cerca de</span><select id="fRef"></select></label>
+          <label class="sel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg><select id="fOrden"></select></label>
+          <span class="conteo" id="conteo"></span>
+        </div>
+      </div>
+      <div class="grilla" id="grilla"></div>
+    </section>
+
+    <footer class="pie">
+      <div class="pie-cta"><h3 data-t="soyLocal">¿Tenés un local? Sumate</h3><p>Aparecé en la guía, recibí consultas por WhatsApp y mirá cuántos turistas te encuentran.</p><a class="btn claro" href="#sumate">Ver planes</a></div>
+      <p class="aviso" data-t="avisoEj"></p>
+      <p class="aviso">San Rafael GPS · San Rafael, Mendoza · Mapa © MapTiler © OpenStreetMap</p>
+    </footer>
+  </section>
+
+  <!-- ===================== MAPA ===================== -->
+  <section class="vista" id="v-mapa" data-vista="mapa" hidden>
+    <div class="mapa-wrap" id="mapaWrap">
+      <div id="mapa" role="region" aria-label="Mapa"></div>
+      <div class="mapa-flota">
+        <div class="chips" id="chipsMapa"></div>
+      </div>
+      <button class="yo-btn" id="yoBtn" aria-label="Elegir punto de referencia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <div class="mapa-cards" id="mapaCards"></div>
+    </div>
+  </section>
+
+  <!-- ===================== GUARDADOS ===================== -->
+  <section class="vista" id="v-guardados" data-vista="guardados" hidden>
+    <div class="banda"><div class="cab-sec"><div><h2 data-t="guardadosT">Tus lugares guardados</h2><p data-t="guardadosS"></p></div></div><div class="grilla" id="grillaG"></div></div>
+  </section>
+
+  <!-- ===================== SUMATE ===================== -->
+  <section class="vista" id="v-sumate" data-vista="sumate" hidden></section>
+
+  <!-- ===================== PANEL ===================== -->
+  <section class="vista" id="v-panel" data-vista="panel" hidden></section>
+</main>
+
+<nav class="tabbar" aria-label="Secciones">
+  <a href="#explorar" data-v="explorar"><svg viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10Z"/></svg><span data-t="explorar">Explorar</span></a>
+  <a href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg><span data-t="mapa">Mapa</span></a>
+  <a href="#guardados" data-v="guardados"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg><span data-t="guardados">Guardados</span><i class="cuenta" id="cuentaG"></i></a>
+  <a href="#sumate" data-v="sumate"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v10h14V10M9 20v-6h6v6"/></svg><span data-t="sumate">Sumate</span></a>
+</nav>
+
+<div class="ficha" id="ficha" aria-hidden="true"><div class="ficha-fondo" data-cerrar></div><article class="ficha-hoja" id="fichaHoja" role="dialog" aria-modal="true" tabindex="-1"></article></div>
+<div class="nav" id="nav" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/leaflet/leaflet.markercluster.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sumate.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

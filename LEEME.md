@@ -1,4 +1,4 @@
-# San Rafael GPS · versión alpha 3
+# San Rafael GPS · versión alpha 4
 
 Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les escriben por WhatsApp. Los locales pagan una suscripción.
 
@@ -6,7 +6,7 @@ Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les 
 
 1. Abrí `index.html` con doble clic (Chrome, Edge o Firefox).
 2. Hace falta internet para las tipografías y para el mapa de calles (MapTiler). Todo lo demás está dentro de la carpeta.
-3. El panel de locales está en el ícono de barras, arriba a la derecha, o en `index.html#panel`.
+3. El panel de locales está al pie de la página ("Acceso para dueños de locales") o en `index.html#panel`.
 
 ## Qué hay en cada archivo
 
@@ -22,6 +22,23 @@ Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les 
 | `js/nav.js` | Cómo llegar dentro de la app: ubicación del turista, ruta en auto, a pie o en bici y pasos |
 | `lib/` | Librerías de terceros: Leaflet (mapa), MarkerCluster (agrupar pines), qrcode-generator |
 | `assets/` | Logo de Excursiones Ahora |
+
+## Fácil de usar (alpha 4)
+
+Pensada para turistas adultos y mayores que no se manejan tanto con páginas web:
+
+- **Inicio simple**: arriba el buscador y abajo "¿Qué querés hacer?" con 8 botones grandes (Comer, Dormir, Excursiones, Bodegas, Compras, Gratis, Ver el mapa y Ver todo).
+- **Una pantalla por tarea**: al tocar una opción se abre la lista de ese rubro con un botón "Volver al inicio". Los filtros son pocos y están a la vista: tipo de lugar, "Solo abiertos ahora", distancia y orden.
+- **Botón "Letra"** arriba: agranda toda la letra y queda guardado en ese teléfono. Botón **English / Español** para cambiar el idioma.
+- **Botón "¿Cómo se usa?"** con la explicación en 3 pasos.
+- **Tarjetas que se entienden solas**: dicen en palabras "Abierto ahora · cierra 21:00", "4,5 de 5 · 12 opiniones", la distancia y el precio en pesos con su equivalente en dólares. Abajo, un botón "Ver más información".
+- **Sin deslizar a los costados**: las listas van una debajo de la otra. En el inicio se ven 3 de cada sección y un botón para ver el resto.
+- **Ficha del local**: botón "Volver" con texto y botones grandes abajo: WhatsApp, Llamar y Cómo llegar.
+- **Cómo llegar**: elige solo "Caminando" si el lugar está a menos de 1,5 km y "En auto" si está más lejos. Indicaciones con letra grande y botón "Salir".
+- **Letra más legible** (Atkinson Hyperlegible, hecha para personas con baja visión), más contraste y botones de al menos 50 px de alto.
+- **Más rápida**: el mapa (Leaflet) se descarga recién cuando alguien abre el mapa, una ficha o "Cómo llegar", y se sacaron animaciones que pesaban.
+- Los precios se muestran siempre en pesos con su equivalente en dólares, así que ya no hace falta el botón $/US$. La cotización se sigue cambiando en el panel.
+- El panel para los dueños está al pie de la página ("Acceso para dueños de locales") o en `index.html#panel`.
 
 ## Cómo sumar un local
 
@@ -63,7 +80,7 @@ indica cada giro, lo sigue mientras camina o maneja y recalcula si se desvía. A
 
 - Salvo **Excursiones Ahora**, los locales, reseñas, precios y horarios son **de ejemplo** y se ven con la etiqueta "Ejemplo". A Excursiones Ahora le faltan horario, precio y fotos.
 - Los atractivos gratis tienen **ubicación aproximada**.
-- Dólar: **$1.450 por US$** (supuesto). Se cambia en el panel.
+- Dólar: **$1.450 por US$** (supuesto). Se cambia en el panel. Los precios se ven en pesos y, al lado, en dólares aproximados.
 - Abierta desde la carpeta, la web guarda locales nuevos, reseñas, favoritos y clics **solo en ese navegador**.
   Para lanzarla de verdad hace falta un servidor con base de datos, por ejemplo Supabase o Firebase, para que todos vean lo mismo y las estadísticas sumen a todos los turistas.
 - La clave de MapTiler está en `js/data.js`. Antes de publicar, en el panel de MapTiler restringila a tu dominio.

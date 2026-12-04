@@ -30,7 +30,7 @@ function texto(st){const nv=t("nv"),m=st.maneuver||{},mod=nv.mod[m.modifier]||""
 const flecha = (st,cls="") => `<svg class="${cls}" viewBox="0 0 24 24" style="transform:rotate(${ANG[st?.maneuver?.modifier]??0}deg)">${st?.maneuver?.type=="arrive"?'<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>':FLECHA}</svg>`;
 
 function armar(){el=$("#nav");el.innerHTML=`<div id="navMapa"></div>
-  <div class="nv-top"><button id="nvCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="nv-top"><button id="nvCerrar" class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("salir")}</span></button>
    <div class="nav-dest"><small>${t("nvHasta")}</small><b id="nvDest"></b></div>
    <button id="nvCentrar" aria-label="${t("centrar")}" title="${t("centrar")}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
   <div class="modos" role="group">${["car","foot","bike"].map(m=>`<button data-modo="${m}" aria-pressed="${m==modo}"><svg viewBox="0 0 24 24">${ICO[m]}</svg>${t(m=="car"?"auto":m=="foot"?"pie":"bici")}</button>`).join("")}</div>
@@ -96,7 +96,7 @@ function enPosicion(p){pos=p.coords;origenManual=null;nav.sinGps=false;const ll=
   if(seguir)mapa.panTo(ll,{animate:true});pintar()}
 function sinPosicion(){nav.sinGps=true;if(!ruta)calcular(true);else pintar()}
 
-function nav(d){destino=d;llego=false;ruta=null;pos=null;yo=null;origenManual=null;seguir=true;pasoAct=0;mostrarPasos=false;modo=A.LS.get("modoNav","car");nav.sinGps=false;
+function nav(d){destino=d;llego=false;ruta=null;pos=null;yo=null;origenManual=null;seguir=true;pasoAct=0;mostrarPasos=false;modo=A.LS.get("modoNav",null)||(km(S.refP,[d.lat,d.lng])<1.5?"foot":"car");nav.sinGps=false;
   if(!window.L){location.href=`https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`;return}
   if(mapa){try{mapa.remove()}catch(e){}mapa=null}armar();mapa.setView([d.lat,d.lng],14);
   $("#nvDest").textContent=d.nombre;el.classList.add("on");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";

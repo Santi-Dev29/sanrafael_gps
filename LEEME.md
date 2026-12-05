@@ -1,4 +1,4 @@
-# San Rafael GPS · versión alpha 4
+# San Rafael GPS · versión alpha 5
 
 Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les escriben por WhatsApp. Los locales pagan una suscripción.
 
@@ -20,8 +20,21 @@ Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les 
 | `js/panel.js` | El panel de locales: estadísticas, alta y edición, QR, solicitudes, paleta y cotización |
 | `js/sumate.js` | La página Sumate para vender la suscripción: beneficios, planes, preguntas y formulario |
 | `js/nav.js` | Cómo llegar dentro de la app: ubicación del turista, ruta en auto, a pie o en bici y pasos |
+| `js/viaje.js` | Clima, estado de rutas, recorridos, Escuchar, alto contraste e instalar en el teléfono |
+| `sw.js` y `manifest.webmanifest` | Que se pueda instalar en el teléfono y abrir sin señal |
 | `lib/` | Librerías de terceros: Leaflet (mapa), MarkerCluster (agrupar pines), qrcode-generator |
 | `assets/` | Logo de Excursiones Ahora |
+
+## Novedades de la alpha 5 (mejoras del análisis de la competencia)
+
+- **Hoy en San Rafael** (inicio): clima de hoy y 2 días más (Open-Meteo, gratis, se actualiza solo) con avisos de calor, frío o lluvia, y **estado de las rutas**. Las rutas las cargás a mano en `js/data.js` → `SRG.RUTAS`: poné la fecha y el estado de cada una (`ok`, `precaucion`, `cortada` o `consultar`). Mientras la fecha esté vacía dice "Consultá antes de salir" y muestra el link a la web oficial.
+- **Recorridos armados**: "San Rafael en 1, 2 y 3 días". Cada parada lleva a un atractivo gratis o a la lista de un rubro (nunca a un local puntual, para no favorecer a nadie). Se editan en `js/data.js` → `SRG.RECORRIDOS`.
+- **Fichas más completas**: sección "Bueno saber" (formas de pago, acepta dólares, estacionamiento, accesible, mascotas, Wi-Fi, atienden en inglés, chicos, conviene reservar). En la lista hay filtros: Tarjeta, Acepta dólares, Estacionamiento y Accesible. Se cargan desde el Panel (casillas "Qué ofrece") o en `data.js` con `at:[...]`. La lista completa está en `SRG.ATRIB`.
+- **Sello "Verificado"**: para los locales que visitaron en persona. En el Panel, casilla "Lo visitamos en persona"; en `data.js`, `verif:"AAAA-MM-DD"`. Hoy solo lo tiene Excursiones Ahora.
+- **Escuchar**: botón en la ficha y en los recorridos que lee el texto en voz alta (usa la voz del teléfono).
+- **Alto contraste**: en "Para ver mejor" (pie de página y dentro de "¿Cómo se usa?") y, en computadora, botón "Contraste" arriba.
+- **Instalar en el teléfono**: tarjeta "Agregar a mi teléfono" en el inicio (en Android instala directo; en iPhone explica los 3 pasos). Con `sw.js` la web queda guardada y abre sin señal. **Al cambiar archivos, subí el número de `VERSION` en `sw.js`** para que los teléfonos tomen la versión nueva. Solo funciona publicada (GitHub Pages), no abriendo el archivo desde la carpeta.
+- Textos que quedaban en español al pasar a inglés (pie de página y otros) ya se traducen.
 
 ## Fácil de usar (alpha 4)
 

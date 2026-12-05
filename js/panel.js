@@ -65,6 +65,8 @@ function render(){const LL=A.todos(),st=porLocal(30),tot={ficha:0,wa:0,tel:0,rut
       <div class="campo">Días y horario<div class="dias" id="aD">${DIAS.map((d,i)=>`<label><input type="checkbox" value="${i}" ${i?"checked":""}>${d}</label>`).join("")}</div></div>
       <div class="dos"><label class="campo">Abre<input id="aA" type="time" value="09:00"></label><label class="campo">Cierra<input id="aZ" type="time" value="20:00"></label></div>
       <div class="dos"><label class="campo">Precio desde (ARS)<input id="aPr" type="number" min="0" step="100"></label><label class="campo">¿Qué incluye?<input id="aPt" maxlength="50" placeholder="Plato principal desde"></label></div>
+      <div class="campo">Qué ofrece (se ve en "Bueno saber" y en los filtros)<div class="dias" id="aAt">${Object.entries(SRG.ATRIB).map(([k,a])=>`<label><input type="checkbox" value="${k}">${a.es}</label>`).join("")}</div></div>
+      <label class="campo"><span><input type="checkbox" id="aVe"> Lo visitamos en persona (muestra el sello "Verificado")</span></label>
       <div class="dos"><label class="campo">Foto de portada<input id="aF" type="file" accept="image/*"></label><label class="campo">Logo<input id="aL" type="file" accept="image/*"></label></div>
       <div class="dos"><label class="campo">Fecha de alta<input id="aAl" type="date"></label><div class="campo">Vista previa<div class="prev"><div class="portada" id="aPrev"></div></div></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">${editId?"Guardar cambios":"Publicar local"}</button>${editId?'<button class="btn" type="button" id="aCancel">Cancelar</button>':""}</div>
@@ -118,13 +120,14 @@ function eventos(LL,st){
     const w=$("#aW").value.replace(/\D/g,"");
     const l={id,nombre:nom,rubro:$("#aR").value,plan:$("#aP").value,alta:$("#aAl").value||hoyStr(),desc:{es:$("#aDe").value.trim(),en:$("#aDi").value.trim()},wa:w,tel:w?"+"+w:"",telVis:$("#aT").value.trim(),lat:+m[1],lng:+m[2],
       horario:dias.length?[{d:dias,a:$("#aA").value||"09:00",c:$("#aZ").value||"20:00"}]:[],precio:+$("#aPr").value>0?{ars:+$("#aPr").value,es:$("#aPt").value.trim()||"Desde",en:""}:null,
-      rev:prev?.rev||{n:0,s:0},foto:foto||prev?.foto||null,logo:logo||prev?.logo||null,arte:prev?.arte||null,tags:""};
+      rev:prev?.rev||{n:0,s:0},foto:foto||prev?.foto||null,logo:logo||prev?.logo||null,arte:prev?.arte||null,tags:prev?.tags||"",
+      at:[...$$("#aAt input:checked")].map(x=>x.value),verif:$("#aVe").checked?(prev?.verif||hoyStr()):null};
     const donde=await A.guardarLocal(l);editId=null;foto=logo=null;toast(donde=="db"?"Local publicado para todos":"Local guardado en este navegador");A.refrescar();render();scrollTo({top:0,behavior:"smooth"})};
 }
 function fijar(la,ln){if(!mini)return;if(miniM)miniM.setLatLng([la,ln]);else miniM=L.marker([la,ln],{icon:L.divIcon({className:"pinw",html:'<div class="pin act"><i style="--c:var(--pri)">●</i>Aquí</div>',iconSize:[90,40],iconAnchor:[45,40]})}).addTo(mini)}
 function llenar(l){if(!l)return;$("#aN").value=l.nombre;$("#aR").value=l.rubro;$("#aP").value=l.plan||"basico";$("#aDe").value=l.desc?.es||"";$("#aDi").value=l.desc?.en||"";$("#aW").value=l.wa||"";$("#aT").value=l.telVis||"";$("#aC").value=l.lat+", "+l.lng;
   const h0=l.horario?.[0];if(h0){$$("#aD input").forEach(x=>x.checked=h0.d.includes(+x.value));$("#aA").value=h0.a;$("#aZ").value=h0.c}
-  if(l.precio){$("#aPr").value=l.precio.ars;$("#aPt").value=l.precio.es||""}$("#aAl").value=l.alta||hoyStr();fijar(l.lat,l.lng);mini&&mini.setView([l.lat,l.lng],15);$("#aN").scrollIntoView({block:"center",behavior:"smooth"})}
+  if(l.precio){$("#aPr").value=l.precio.ars;$("#aPt").value=l.precio.es||""}$("#aAl").value=l.alta||hoyStr();$$("#aAt input").forEach(x=>x.checked=(l.at||[]).includes(x.value));$("#aVe").checked=!!l.verif;fijar(l.lat,l.lng);mini&&mini.setView([l.lat,l.lng],15);$("#aN").scrollIntoView({block:"center",behavior:"smooth"})}
 
 SRG.panel = {render, refrescar(){if(!$("#aN")?.value)render()}};
 if(A.S.vista=="panel")render();

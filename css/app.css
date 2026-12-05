@@ -656,3 +656,87 @@ body{font-size:1rem;line-height:1.55}
 :root{--txt:"Cifras","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 .modos{right:12px}.modos button{flex:1;justify-content:center;white-space:nowrap;padding:8px 6px;font-size:.95rem}
 .rap small+small,.rap b+small{margin-top:2px}
+
+/* =====================================================================
+   ALPHA 5: Hoy en San Rafael, recorridos, fichas completas, verificado,
+   escuchar, alto contraste e instalar en el teléfono
+   ===================================================================== */
+.hoy-grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hoy-caja{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:12px}
+.hoy-caja h3{font-size:1.3rem}
+.hoy-nota{margin:0;color:var(--mute);font-size:.9rem}
+.hoy-aviso{margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--sol) 22%,var(--card));font-weight:700;font-size:1rem}
+.clima-ya{display:flex;align-items:center;gap:12px}
+.clima-ya b{display:block;font:800 2.4rem/1 var(--disp)}
+.clima-ya small{color:var(--mute);font-weight:700;font-size:1rem}
+.clima-ico{font-size:2rem;line-height:1}
+.clima-ya .clima-ico{font-size:2.8rem}
+.clima-dias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.clima-dias li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--bg2);font-size:.92rem}
+.clima-dias li>b{font-size:1rem}
+.clima-dias .tmp{font-size:1rem}
+.clima-dias small{color:var(--pri-txt);font-weight:700;font-size:.8rem}
+.rutas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rutas li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:1rem}
+.rutas li i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--mute)}
+.rutas li span{flex:1}
+.rutas li em{font-style:normal;font-weight:800;font-size:.9rem;text-align:right}
+.rutas .r-ok i{background:var(--ok)}.rutas .r-ok em{color:var(--ok)}
+.rutas .r-precaucion i{background:var(--sol)}
+.rutas .r-cortada i{background:var(--mal)}.rutas .r-cortada em{color:var(--mal)}
+.rutas .r-consultar em{color:var(--mute)}
+
+.recorridos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.rec{display:flex;flex-direction:column;text-align:left;padding:0;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:var(--sombra);transition:transform .2s var(--ease)}
+.rec:hover{transform:translateY(-2px)}
+.rec-arte{position:relative;display:block;height:120px;overflow:hidden}
+.rec-arte .arte,.rec-arte svg{width:100%;height:100%;display:block}
+.rec-n{position:absolute;left:14px;bottom:12px;width:54px;height:54px;border-radius:50%;background:var(--sol);color:var(--sol-txt);display:grid;place-items:center;font:800 1.8rem var(--disp);box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.rec-txt{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.rec-txt b{font:700 1.25rem/1.2 var(--disp)}
+.rec-txt small{color:var(--mute);font-size:.95rem}
+.hoja-rec{margin-top:0;border-radius:0;padding-top:88px}
+.rec-dia{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.rec-dia h3{font-size:1.35rem;display:flex;flex-direction:column;gap:2px}
+.rec-dia h3 span{font:800 .85rem var(--txt);text-transform:uppercase;letter-spacing:.08em;color:var(--pri-txt)}
+.rec-paradas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rec-paradas li{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.rec-paradas p{margin:0;font-size:1.05rem;line-height:1.55}
+.rec-hora{color:var(--pri-txt);font-size:.95rem}
+.rec-paradas .btn{justify-self:start;flex:none}
+
+.btn.escuchar{flex:none;margin:0 0 14px;gap:10px}
+.btn.escuchar[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.f-verif{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--rio) 12%,var(--card));font-size:.98rem;line-height:1.5}
+.f-verif b{color:var(--rio);margin-right:4px}
+.eti.verif{background:var(--rio);color:#fff}
+.atrib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.atrib li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-weight:700;font-size:1rem}
+.atrib li span{font-size:1.3rem}
+.at-t{margin-top:12px}
+.at-fila .tog{flex:0 1 auto}
+@media(max-width:560px){.at-fila .tog{flex:1 1 calc(50% - 8px)}}
+
+.instalar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sombra)}
+.instalar .ic{width:52px;height:52px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.instalar>span:nth-child(2){flex:1 1 220px;display:flex;flex-direction:column;gap:2px}
+.instalar b{font-size:1.1rem}
+.instalar small{color:var(--mute);font-size:.95rem}
+.instalar .btn{flex:1 1 220px}
+.ver-mejor{display:grid;gap:12px;margin-bottom:18px}
+.grande-tog{min-height:64px;font-size:1.1rem;padding:0 16px;border-radius:16px;width:100%}
+.ir-ver-mejor{margin-bottom:12px}
+.solo-ancho{display:none}
+@media(min-width:900px){.solo-ancho{display:inline-flex}}
+
+/* Alto contraste: fondo blanco, texto negro y bordes marcados */
+:root[data-contraste=alto]{color-scheme:light;--bg:#FFFFFF;--bg2:#F1F1F1;--card:#FFFFFF;--ink:#000000;--mute:#1A1A1A;--line:#000000;--pri:#005A52;--pri-txt:#00463F;--rio:#00463F;--ok:#0A5C2B;--mal:#9E1B0B}
+:root[data-contraste=alto] .card,:root[data-contraste=alto] .btn,:root[data-contraste=alto] .hoy-caja,:root[data-contraste=alto] .rec,:root[data-contraste=alto] .chip,:root[data-contraste=alto] .tog,:root[data-contraste=alto] .sel{border-width:2px;border-color:#000}
+:root[data-contraste=alto] .barra{background:#fff;color:#000}
+:root[data-contraste=alto] .eti{background:#000;color:#fff}
+:root[data-contraste=alto] .eti.verif{background:#00463F}
+:root[data-contraste=alto] .f-cuerpo a:not(.btn),:root[data-contraste=alto] .pie a:not(.btn){text-decoration:underline}
+:root[data-contraste=alto] .barra .marca-txt b{color:#7A4A00}
+.rutas li{flex-wrap:wrap;row-gap:2px}
+.rutas li span{flex:1 1 70%}
+.rutas li em{flex:1 1 100%;text-align:left;padding-left:24px}

@@ -10,10 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SR GPS">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
 <header class="barra" id="barra">
   <a class="marca" href="#explorar" aria-label="San Rafael GPS, inicio">
@@ -28,6 +33,7 @@
   </nav>
   <div class="ajustes">
     <a class="btn-sumate" href="#sumate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="sumaLocal">Sumá tu local</span></a>
+    <button class="btn-barra solo-ancho" id="bContraste" aria-pressed="false"><span aria-hidden="true">◐</span><span data-t="contraste">Contraste</span></button>
     <button class="btn-barra" id="bLetra" aria-pressed="false"><span class="aa" aria-hidden="true">A<b>A</b></span><span data-t="letra">Letra</span></button>
     <button class="btn-barra" id="bIdioma"><span class="cod">EN</span><span class="lar">English</span></button>
   </div>
@@ -74,7 +80,7 @@
         <p class="hero-sub" data-t="heroS">Bodegas, cañones, ríos y los mejores lugares para comer y dormir.</p>
         <div class="buscador" id="buscador">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="q" type="search" autocomplete="off" aria-label="Buscar" aria-controls="sugerencias" placeholder="¿Qué buscás?">
+          <input id="q" type="search" autocomplete="off" aria-label="Buscar" data-ta="buscarBtn" aria-controls="sugerencias" placeholder="¿Qué buscás?">
           <button class="buscar-ir" id="qIr"><span data-t="buscarBtn">Buscar</span></button>
           <div class="sugerencias" id="sugerencias" role="listbox"></div>
         </div>
@@ -86,12 +92,22 @@
       <div class="cats" id="cats"></div>
     </section>
 
+    <section class="banda" id="bHoy">
+      <div class="cab-sec"><div><h2 data-t="hoyT">Hoy en San Rafael</h2><p data-t="hoyS">El clima y el estado de las rutas antes de salir.</p></div></div>
+      <div class="hoy-grilla"><div class="hoy-caja" id="clima"></div><div class="hoy-caja" id="rutas"></div></div>
+    </section>
+
     <div class="banda"><a class="hero-cta" href="#sumate"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v10h14V10M9 20v-6h6v6"/></svg></span><span><b data-t="ctaT">¿Tenés un local en San Rafael?</b><small data-t="ctaS">Aparecé en la guía y recibí consultas por WhatsApp</small></span><span class="fl">→</span></a></div>
 
     <section class="banda" id="bAbiertos">
       <div class="cab-sec"><div><h2><span class="punto-vivo"></span><span data-t="abiertoCerca">Abierto ahora</span></h2><p data-t="abiertoCercaS"></p></div></div>
       <div class="grilla corta" id="cAbiertos"></div>
       <button class="btn pri ancho" data-abiertos id="bVerAb"></button>
+    </section>
+
+    <section class="banda" id="bRec">
+      <div class="cab-sec"><div><h2 data-t="recT">Recorridos armados</h2><p data-t="recS">Ideas para aprovechar tu visita. Tocá uno para ver el plan.</p></div></div>
+      <div class="recorridos" id="cRec"></div>
     </section>
 
     <section class="banda" id="bDest">
@@ -107,10 +123,13 @@
 
     <div class="banda"><a class="btn osc ancho grande" href="#lista" data-t="verTodosLug">Ver todos los lugares</a></div>
 
+    <div class="banda" id="bInstalar" hidden><div class="instalar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></span><span><b data-t="instalarT">Tené San Rafael GPS a mano</b><small data-t="instalarS">Agregala a la pantalla de tu teléfono. No hace falta descargar nada.</small></span><button class="btn pri" id="bInstalarIr" data-t="instalarB">Agregar a mi teléfono</button></div></div>
+
     <footer class="pie">
-      <div class="pie-cta"><h3 data-t="soyLocal">¿Tenés un local? Sumate</h3><p>Aparecé en la guía, recibí consultas por WhatsApp y mirá cuántos turistas te encuentran.</p><a class="btn claro" href="#sumate">Ver planes</a></div>
+      <div class="pie-cta"><h3 data-t="soyLocal">¿Tenés un local? Sumate</h3><p data-t="pieP">Aparecé en la guía, recibí consultas por WhatsApp y mirá cuántos turistas te encuentran.</p><a class="btn claro" href="#sumate" data-t="verPlanes">Ver planes</a></div>
       <p class="aviso" data-t="avisoEj"></p>
       <p class="aviso">San Rafael GPS · San Rafael, Mendoza · Mapa © MapTiler © OpenStreetMap</p>
+      <p class="aviso"><button class="link" id="bVerMejor" data-t="verMejor">Para ver mejor: letra y contraste</button></p>
       <p class="aviso"><a href="#panel" data-t="accesoLocales">Acceso para dueños de locales</a></p>
     </footer>
   </section>
@@ -129,6 +148,8 @@
           <label class="sel"><span data-t="distDesde">Distancia desde</span><select id="fRef"></select></label>
           <label class="sel"><span data-t="ordenar">Ordenar por</span><select id="fOrden"></select></label>
         </div>
+        <p class="filtros-t at-t" data-t="masFiltros">Que acepte o tenga:</p>
+        <div class="filtros-fila at-fila" id="chipsAt"></div>
       </div>
       <p class="conteo" id="conteo"></p>
       <div class="grilla" id="grilla"></div>
@@ -178,5 +199,6 @@
 <script src="js/sumate.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/panel.js"></script>
+<script src="js/viaje.js"></script>
 </body>
 </html>

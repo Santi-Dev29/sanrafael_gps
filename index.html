@@ -43,37 +43,7 @@
   <!-- ===================== EXPLORAR ===================== -->
   <section class="vista" id="v-explorar" data-vista="explorar">
     <div class="hero" id="hero">
-      <svg class="hero-arte" id="heroArte" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="hCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c1"/><stop offset=".6" class="c2"/><stop offset="1" class="c3"/></linearGradient>
-          <linearGradient id="hRio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FD3CB"/><stop offset="1" stop-color="#0B7F86"/></linearGradient>
-          <radialGradient id="hSol"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#FFD98A" stop-opacity=".7"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1440" height="640" fill="url(#hCielo)"/>
-        <g id="hEstrellas"></g>
-        <g class="capa" data-p=".08"><circle id="hSolC" cx="1080" cy="170" r="190" fill="url(#hSol)"/><circle id="hSolD" cx="1080" cy="170" r="58" fill="#FFF1C4"/></g>
-        <g class="nubes"><path class="nube n1" d="M0 0 q20 -26 48 -10 q18 -24 46 -4 q30 -8 34 14Z" fill="#fff" opacity=".7" transform="translate(180 120)"/><path class="nube n2" d="M0 0 q20 -26 48 -10 q18 -24 46 -4 q30 -8 34 14Z" fill="#fff" opacity=".55" transform="translate(760 80) scale(1.4)"/></g>
-        <g class="capa" data-p=".16">
-          <path class="andes" d="M0 640 L0 330 L90 270 L160 300 L250 210 L330 270 L420 190 L520 260 L600 220 L700 150 L790 240 L880 200 L980 250 L1060 180 L1160 250 L1250 205 L1340 260 L1440 230 L1440 640Z"/>
-          <path d="M250 210 L228 232 L244 230 L252 240 L262 228 L272 232Z M420 190 L398 214 L414 210 L424 222 L434 208 L446 214Z M700 150 L672 180 L690 176 L702 190 L714 174 L730 182Z M1060 180 L1036 206 L1052 202 L1062 214 L1074 200 L1086 206Z M1250 205 L1230 226 L1246 222 L1254 232 L1264 220 L1274 224Z" fill="#fff" opacity=".9"/>
-        </g>
-        <g class="capa" data-p=".26">
-          <path class="meseta" d="M0 640 L0 380 L120 360 L180 390 L300 370 L380 400 L520 380 L620 410 L760 390 L880 420 L1000 395 L1140 420 L1260 398 L1440 410 L1440 640Z"/>
-        </g>
-        <g class="capa" data-p=".38">
-          <path class="roca1" d="M0 640 L0 350 L70 340 L110 380 L180 392 L230 440 L300 470 L340 520 L380 640Z"/>
-          <path class="roca2" d="M0 640 L0 450 L90 470 L150 520 L230 560 L260 640Z"/>
-          <path class="roca1" d="M1440 640 L1440 330 L1360 344 L1310 380 L1240 396 L1190 440 L1110 470 L1070 520 L1030 640Z"/>
-          <path class="roca2" d="M1440 640 L1440 440 L1350 466 L1290 520 L1210 560 L1180 640Z"/>
-          <g class="estratos" stroke="#000" stroke-opacity=".09" stroke-width="3"><path d="M0 390 L160 410 M0 420 L200 440 M0 480 L180 510 M1440 380 L1280 400 M1440 420 L1250 440 M1440 470 L1300 500"/></g>
-        </g>
-        <g class="capa" data-p=".5">
-          <path d="M640 640 C 600 600, 700 560, 650 520 S 600 460, 700 430 L 760 430 C 690 470, 760 500, 735 535 S 700 600, 800 640Z" fill="url(#hRio)"/>
-          <path class="ola" d="M660 600 q 30 -10 50 4 M680 540 q 24 -8 40 4 M700 470 q 18 -6 30 2" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <g class="alamos" id="hAlamos"></g>
-        </g>
-        <g class="aves"><path class="ave a1" d="M0 0 q8 -8 16 0 q8 -8 16 0" stroke="#2B1B24" stroke-width="3" fill="none"/><path class="ave a2" d="M0 0 q6 -6 12 0 q6 -6 12 0" stroke="#2B1B24" stroke-width="2.5" fill="none"/></g>
-      </svg>
+      <img class="hero-foto" id="heroFoto" alt="" fetchpriority="high" decoding="async">
       <div class="hero-txt">
         <p class="saludo" id="saludo"></p>
         <h1 data-t="heroT">Descubrí San Rafael</h1>
@@ -93,34 +63,32 @@
     </section>
 
     <section class="banda" id="bHoy">
-      <div class="cab-sec"><div><h2 data-t="hoyT">Hoy en San Rafael</h2><p data-t="hoyS">El clima y el estado de las rutas antes de salir.</p></div></div>
+      <div class="cab-sec"><div><h2 data-t="hoyT">Hoy en San Rafael</h2></div></div>
       <div class="hoy-grilla"><div class="hoy-caja" id="clima"></div><div class="hoy-caja" id="rutas"></div></div>
     </section>
 
-    <div class="banda"><a class="hero-cta" href="#sumate"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v10h14V10M9 20v-6h6v6"/></svg></span><span><b data-t="ctaT">¿Tenés un local en San Rafael?</b><small data-t="ctaS">Aparecé en la guía y recibí consultas por WhatsApp</small></span><span class="fl">→</span></a></div>
 
     <section class="banda" id="bAbiertos">
-      <div class="cab-sec"><div><h2><span class="punto-vivo"></span><span data-t="abiertoCerca">Abierto ahora</span></h2><p data-t="abiertoCercaS"></p></div></div>
-      <div class="grilla corta" id="cAbiertos"></div>
-      <button class="btn pri ancho" data-abiertos id="bVerAb"></button>
+      <div class="cab-sec"><div><h2><span class="punto-vivo"></span><span data-t="abiertoCerca">Abierto ahora</span></h2><p data-t="abiertoCercaS"></p></div><button class="ver-todos" data-abiertos id="bVerAb"></button></div>
+      <div class="carrusel" id="cAbiertos"></div>
     </section>
 
     <section class="banda" id="bRec">
       <div class="cab-sec"><div><h2 data-t="recT">Recorridos armados</h2><p data-t="recS">Ideas para aprovechar tu visita. Tocá uno para ver el plan.</p></div></div>
-      <div class="recorridos" id="cRec"></div>
+      <div class="carrusel" id="cRec"></div>
     </section>
 
     <section class="banda" id="bDest">
       <div class="cab-sec"><div><h2 data-t="destacados">Destacados</h2><p data-t="destacadosS"></p></div></div>
-      <div class="grilla corta" id="cDest"></div>
+      <div class="carrusel" id="cDest"></div>
     </section>
 
     <section class="banda">
-      <div class="cab-sec"><div><h2 data-t="gratisT">Escapadas gratis</h2><p data-t="gratisS"></p></div></div>
-      <div class="grilla corta" id="cGratis"></div>
-      <a class="btn ancho" href="#lista-gratis" id="bVerGr"></a>
+      <div class="cab-sec"><div><h2 data-t="gratisT">Escapadas gratis</h2><p data-t="gratisS"></p></div><a class="ver-todos" href="#lista-gratis" id="bVerGr"></a></div>
+      <div class="carrusel" id="cGratis"></div>
     </section>
 
+    <div class="banda"><a class="hero-cta" href="#sumate"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v10h14V10M9 20v-6h6v6"/></svg></span><span><b data-t="ctaT">¿Tenés un local en San Rafael?</b><small data-t="ctaS">Aparecé en la guía y recibí consultas por WhatsApp</small></span><span class="fl">→</span></a></div>
     <div class="banda"><a class="btn osc ancho grande" href="#lista" data-t="verTodosLug">Ver todos los lugares</a></div>
 
     <div class="banda" id="bInstalar" hidden><div class="instalar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></span><span><b data-t="instalarT">Tené San Rafael GPS a mano</b><small data-t="instalarS">Agregala a la pantalla de tu teléfono. No hace falta descargar nada.</small></span><button class="btn pri" id="bInstalarIr" data-t="instalarB">Agregar a mi teléfono</button></div></div>
@@ -129,6 +97,7 @@
       <div class="pie-cta"><h3 data-t="soyLocal">¿Tenés un local? Sumate</h3><p data-t="pieP">Aparecé en la guía, recibí consultas por WhatsApp y mirá cuántos turistas te encuentran.</p><a class="btn claro" href="#sumate" data-t="verPlanes">Ver planes</a></div>
       <p class="aviso" data-t="avisoEj"></p>
       <p class="aviso">San Rafael GPS · San Rafael, Mendoza · Mapa © MapTiler © OpenStreetMap</p>
+      <p class="aviso"><button class="link" id="bCreditos" data-t="creditosB">Créditos de las fotos</button></p>
       <p class="aviso"><button class="link" id="bVerMejor" data-t="verMejor">Para ver mejor: letra y contraste</button></p>
       <p class="aviso"><a href="#panel" data-t="accesoLocales">Acceso para dueños de locales</a></p>
     </footer>
@@ -141,15 +110,19 @@
       <h2 class="lista-t" id="listaT"></h2>
       <div class="busq-act" id="busqAct"></div>
       <div class="filtros" id="filtros">
-        <p class="filtros-t" data-t="elegiTipo">Elegí qué tipo de lugar:</p>
         <div class="chips" id="chips"></div>
-        <div class="filtros-fila">
-          <button class="tog" id="fAbierto" aria-pressed="false"><span class="caja-tog" aria-hidden="true"></span><span data-t="soloAbiertos">Solo abiertos ahora</span></button>
-          <label class="sel"><span data-t="distDesde">Distancia desde</span><select id="fRef"></select></label>
-          <label class="sel"><span data-t="ordenar">Ordenar por</span><select id="fOrden"></select></label>
+        <div class="filtros-rapidos">
+          <button class="chip tog-ab" data-ab aria-pressed="false" id="fAbierto"><span class="punto-vivo"></span><span data-t="abiertoAhora">Abierto ahora</span></button>
+          <button class="chip mas-f" id="bFiltros" aria-expanded="false" aria-controls="filtrosMas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="masFiltrosB">Más filtros</span><i class="n-f" id="nFiltros" hidden></i></button>
         </div>
-        <p class="filtros-t at-t" data-t="masFiltros">Que acepte o tenga:</p>
-        <div class="filtros-fila at-fila" id="chipsAt"></div>
+        <div class="filtros-mas" id="filtrosMas" hidden>
+          <div class="filtros-fila">
+            <label class="sel"><span data-t="distDesde">Distancia desde</span><select id="fRef"></select></label>
+            <label class="sel"><span data-t="ordenar">Ordenar por</span><select id="fOrden"></select></label>
+          </div>
+          <p class="filtros-t at-t" data-t="masFiltros">Que acepte o tenga:</p>
+          <div class="filtros-fila at-fila" id="chipsAt"></div>
+        </div>
       </div>
       <p class="conteo" id="conteo"></p>
       <div class="grilla" id="grilla"></div>
@@ -195,6 +168,7 @@
 <script src="lib/qrcode.js"></script>
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
+<script src="js/fotos.js"></script>
 <script src="js/app.js"></script>
 <script src="js/sumate.js"></script>
 <script src="js/nav.js"></script>

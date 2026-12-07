@@ -740,3 +740,156 @@ body{font-size:1rem;line-height:1.55}
 .rutas li{flex-wrap:wrap;row-gap:2px}
 .rutas li span{flex:1 1 70%}
 .rutas li em{flex:1 1 100%;text-align:left;padding-left:24px}
+
+/* =====================================================================
+   ALPHA 6 · CALIDAD DE APP
+   Fotos reales, inicio corto con carruseles, tarjetas compactas, lista con filtros en una fila,
+   ficha tipo app y transiciones suaves. Sigue con letra grande y botones grandes.
+   ===================================================================== */
+/* --- fotos sobre la ilustración (si la foto no carga, queda el dibujo) --- */
+.mini{position:relative}
+.mini>.arte,.mini>svg,.mini>img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover}
+.cat img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cat:hover img.foto{transform:scale(1.06)}
+img.foto{background:var(--bg2)}
+
+/* --- portada con foto --- */
+.hero{min-height:0;height:clamp(440px,64vh,640px);background:#0B1E2B}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 6s ease-out}
+.hero-foto.lista{opacity:1;transform:scale(1)}
+.hero::after{background:linear-gradient(180deg,rgba(5,15,22,.55) 0%,rgba(5,15,22,.05) 30%,rgba(5,15,22,.15) 55%,rgba(5,15,22,.82) 100%)}
+.hero-txt{padding:100px max(4vw,16px) 28px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);max-width:14ch}
+.hero-sub{margin:10px 0 18px}
+.saludo{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.buscador{border-radius:16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.barra:not(.solida) .btn-barra{background:rgba(8,20,28,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* --- secciones del inicio --- */
+.banda{padding-top:clamp(26px,4vw,48px)}
+.cab-sec{flex-wrap:nowrap;align-items:flex-end;margin-bottom:14px}
+.cab-sec h2{font-size:clamp(1.4rem,3vw,2rem)}
+.cab-sec p{font-size:.98rem;margin-top:4px}
+.ver-todos{flex:none;border:0;background:none;padding:10px 2px;min-height:44px;font-weight:800;font-size:1rem;color:var(--pri-txt);text-decoration:none;white-space:nowrap;cursor:pointer}
+.ver-todos:hover{text-decoration:underline}
+.btn-ayuda{flex:none}
+
+/* rubros: fotos, más bajos para ver más de una vez */
+.cats{gap:10px}
+.cat{min-height:0!important;height:124px;aspect-ratio:auto!important;border-radius:18px}
+.cat::after{background:linear-gradient(180deg,rgba(5,12,18,.05) 20%,rgba(5,12,18,.8) 100%)}
+.cat i{width:38px!important;height:38px!important;top:10px;left:10px;border-radius:11px}
+.cat span{bottom:10px;left:12px}
+.cat b{font-size:1.25rem!important}
+.cat small{font-size:.88rem!important;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cat-plano{height:84px}
+.cat-plano i{top:50%!important;transform:translateY(-50%)}
+.cat-plano span{left:60px!important;top:50%;bottom:auto!important;transform:translateY(-50%)}
+@media(min-width:900px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cat{height:170px}.cat-plano{height:170px}.cat-plano i{top:12px!important;transform:none}.cat-plano span{left:14px!important;top:auto;bottom:12px!important;transform:none}}
+
+/* carruseles horizontales (se deslizan con el dedo) */
+.carrusel{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 max(4vw,16px);
+  margin:0 calc(-1*max(4vw,16px));padding:4px max(4vw,16px) 16px;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel>*{scroll-snap-align:start}
+@media(min-width:600px){.carrusel{grid-auto-columns:minmax(280px,320px)}}
+@media(min-width:1320px){.carrusel{margin:0;padding:4px 0 16px;scroll-padding:0}}
+
+/* --- tarjeta: compacta, foto arriba (carrusel) o al costado (listas) --- */
+.card{border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(10,30,40,.05),0 10px 24px -16px rgba(10,30,40,.35)}
+.card .portada{aspect-ratio:4/3}
+.card-info{padding:12px 14px 14px;gap:4px}
+.card-info h3{font-size:1.18rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.linea{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;color:var(--mute);font-size:1rem;line-height:1.35}
+.linea .estr{display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
+.linea .estr svg{width:17px;height:17px;fill:#F2A20C}
+.linea .estr b{font-weight:800}
+.card .estado-l{font-size:.98rem}
+.card .estado-l b{font-weight:700}
+.card-info .precio{font-size:1rem;color:var(--ink)}
+.card-info .precio small{color:var(--mute);font-size:.9rem}
+.card .flecha{display:none}
+.card .etis{top:8px;left:8px;right:56px}
+.card .eti{font-size:.8rem;padding:4px 9px}
+.card .corazon{width:44px;height:44px;top:6px;right:6px}
+.card .corazon svg{width:21px;height:21px}
+.desc-g{color:var(--mute);font-size:.98rem!important;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* en listas (todos los lugares, favoritos): fila con foto a la izquierda, entran 4 o 5 por pantalla */
+.grilla{grid-template-columns:1fr;gap:12px}
+.grilla .card{display:grid;grid-template-columns:118px 1fr 22px;align-items:stretch;min-height:128px}
+.grilla .card .portada{aspect-ratio:auto;height:100%;min-height:128px}
+.grilla .card .card-info{padding:10px 4px 10px 12px;align-content:center}
+.grilla .card .card-info h3{font-size:1.12rem}
+.grilla .card .flecha{display:grid;place-items:center;color:var(--mute);font-size:1.6rem;font-weight:300}
+.grilla .card .etis{top:6px;left:6px;right:6px}
+.grilla .card .etis .eti:not(.pub):not(.gratis){display:none}
+.grilla .card .corazon{width:36px;height:36px;top:auto;bottom:6px;right:6px}
+.grilla .card .corazon svg{width:18px;height:18px}
+@media(min-width:900px){.grilla{grid-template-columns:repeat(2,1fr);gap:16px}.grilla .card{grid-template-columns:180px 1fr 26px;min-height:150px}}
+
+/* --- Hoy en San Rafael: corto, sin mensajes de error --- */
+.hoy-grilla{gap:12px}
+.hoy-caja{padding:14px 16px;gap:10px;border-radius:18px;box-shadow:none}
+#clima{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px}
+#clima .clima-ya b{font-size:2.2rem}
+#clima .clima-dias li{padding:8px 2px}
+#clima .hoy-aviso{grid-column:1/-1}
+.rutas-corto{display:flex;gap:12px;align-items:center}
+.rutas-corto .ic{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--sol) 24%,var(--card));color:var(--ink)}
+.rutas-corto p{margin:0;font-size:1.02rem;line-height:1.4}
+
+/* --- recorridos con foto --- */
+.rec{border-radius:18px;box-shadow:0 10px 24px -16px rgba(10,30,40,.35);height:100%}
+.rec-arte{height:150px}
+.rec-arte img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35))}
+.rec-n{z-index:1;width:46px;height:46px;font-size:1.5rem}
+.rec-txt{padding:12px 14px 14px}
+.rec-txt b{font-size:1.18rem}
+.rec-txt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec-pie{margin-top:4px;color:var(--pri-txt);font-weight:800}
+
+/* --- ¿Tenés un local? (antes parecía un botón apagado) --- */
+.hero-cta{background:linear-gradient(120deg,var(--noche),var(--banda));color:#fff;border:0;box-shadow:var(--sombra);padding:16px}
+.hero-cta:hover{background:linear-gradient(120deg,var(--noche),var(--banda));transform:translateY(-2px)}
+.hero-cta small{opacity:.85}
+
+/* --- lista: filtros en una fila, los lugares se ven de entrada --- */
+.lista-banda{padding-top:84px}
+.btn.volver{min-height:44px;margin-bottom:8px;font-size:1rem}
+.lista-t{margin-bottom:12px}
+.filtros{background:none!important;border:0!important;padding:0!important;margin:0 0 14px!important}
+.filtros .chips{flex-wrap:nowrap!important;overflow-x:auto!important;margin:0 calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 4px}
+.filtros .chip{min-height:46px}
+.filtros-rapidos{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip.mas-f{gap:8px;padding:8px 14px}
+.chip.mas-f[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.n-f{font-style:normal;min-width:22px;height:22px;border-radius:999px;background:var(--pri);color:#fff;font-size:.8rem;display:grid;place-items:center;padding:0 6px}
+.filtros-mas{margin-top:10px;padding:14px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);animation:entra .25s var(--ease)}
+.filtros-mas .filtros-fila:first-child{margin-top:0}
+.conteo{margin:0 0 10px}
+
+/* --- ficha del lugar --- */
+.f-portada{height:min(40vh,340px)}
+.f-cuerpo{margin-top:-26px;border-radius:24px 24px 0 0;padding-top:18px}
+.f-cuerpo h2{font-size:clamp(1.8rem,6vw,2.5rem)}
+.btn.escuchar{min-height:42px;padding:0 14px;font-size:.95rem;border-width:1.5px;margin:10px 0 0}
+.btn.escuchar svg{width:19px;height:19px}
+.f-rapidos{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 18px}
+.rap{border-radius:14px;padding:10px 12px}
+.creditos{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:.95rem;color:var(--mute)}
+.creditos a{color:var(--pri-txt);font-weight:700}
+
+/* --- transiciones entre pantallas --- */
+@keyframes vistaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vista.entra{animation:vistaEntra .32s var(--ease)}
+.rev{transition-duration:.45s!important}
+@media(prefers-reduced-motion:reduce){.vista.entra{animation:none}.hero-foto{transition:none;transform:none}}
+.cab-sec:has(.btn-ayuda){flex-wrap:wrap;align-items:center}
+.card .portada{aspect-ratio:16/10}
+.cat-plano small{display:none!important}
+.cat-plano b{font-size:1.15rem!important}
+.filtros-mas .at-fila .tog{flex:1 1 100%!important;justify-content:flex-start;text-align:left}
+.filtros-rapidos .chip{flex:none}
+.card .estado-l span{white-space:nowrap}

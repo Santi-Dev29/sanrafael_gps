@@ -1,4 +1,4 @@
-# San Rafael GPS · versión alpha 5
+# San Rafael GPS · versión alpha 6
 
 Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les escriben por WhatsApp. Los locales pagan una suscripción.
 
@@ -15,7 +15,8 @@ Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les 
 | `index.html` | La estructura de la página |
 | `css/app.css` | Todo el diseño: colores, tipografías, animaciones |
 | `js/data.js` | **Los datos**: locales, atractivos gratis, textos en español e inglés, pesos del ranking |
-| `js/art.js` | Las ilustraciones de portada de los locales que todavía no tienen foto |
+| `js/art.js` | Las ilustraciones de respaldo (se ven solo si una foto no carga) |
+| `js/fotos.js` | Fotos reales de Wikimedia Commons (lugares de San Rafael y una foto por rubro) con sus créditos |
 | `js/app.js` | La guía: inicio, buscador, mapa, ficha, reseñas, ranking, favoritos |
 | `js/panel.js` | El panel de locales: estadísticas, alta y edición, QR, solicitudes, paleta y cotización |
 | `js/sumate.js` | La página Sumate para vender la suscripción: beneficios, planes, preguntas y formulario |
@@ -24,6 +25,17 @@ Guía turística web de San Rafael, Mendoza. Los turistas ven los locales y les 
 | `sw.js` y `manifest.webmanifest` | Que se pueda instalar en el teléfono y abrir sin señal |
 | `lib/` | Librerías de terceros: Leaflet (mapa), MarkerCluster (agrupar pines), qrcode-generator |
 | `assets/` | Logo de Excursiones Ahora |
+
+## Novedades de la alpha 6 (que se sienta una app profesional)
+
+- **Fotos reales** en vez de dibujos: portada del inicio (Valle Grande), rubros, recorridos, escapadas gratis y locales de ejemplo. Son fotos con licencia libre de Wikimedia Commons; los créditos están en "Créditos de las fotos", al pie del inicio. Cuando un local carga su foto, se usa la suya. Si una foto no carga, se ve la ilustración de antes.
+- **Inicio más corto**: "Abierto ahora", "Recorridos", "Destacados" y "Escapadas gratis" son carruseles que se deslizan de costado, con "Ver todos" arriba a la derecha.
+- **Tarjetas compactas**: en el inicio, foto arriba; en las listas y Favoritos, fila con foto a la izquierda (entran 4 o 5 lugares por pantalla).
+- **Lista con filtros en una fila**: rubros deslizables, "Abierto ahora" y "Más filtros" (distancia, orden y "que acepte o tenga"). Los lugares se ven de entrada.
+- **Sin errores a la vista**: si el clima no carga, la caja no aparece; si no hay estado de rutas cargado, se muestra un aviso corto con el enlace oficial.
+- La etiqueta "Ejemplo" ya no aparece en cada tarjeta (sigue en la ficha y en el aviso del pie).
+- Transición suave al cambiar de pantalla, barra de arriba que se vuelve sólida enseguida, y el mapa se reacomoda al girar el teléfono.
+- `sw.js` también guarda las fotos para verlas sin señal.
 
 ## Novedades de la alpha 5 (mejoras del análisis de la competencia)
 

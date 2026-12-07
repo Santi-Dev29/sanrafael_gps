@@ -75,22 +75,23 @@ function lista(opt={}){const L=todos(),M=medias(L),q=norm(opt.q??S.q),rub=opt.ru
 function gratisLista(opt={}){const q=norm(opt.q??S.q),rub=opt.rubro??S.rubro;if(rub!="todo"&&rub!="gratis"||(opt.at??S.at).length)return[];return GRATIS.filter(g=>!q||norm(g.nombre+" "+g.desc.es+" "+g.desc.en+" gratis free").includes(q)).map(g=>({g,d:km(S.refP,[g.lat,g.lng])})).sort((a,b)=>a.d-b.d)}
 
 /* ---------- piezas visuales ---------- */
-function portada(l,salt){const foto=l.foto&&/^(data:image\/|https:\/\/)/.test(l.foto)?`<img class="foto" src="${esc(l.foto)}" alt="" loading="lazy">`:SRG.arte(l,{salt});const logo=l.logo&&/^(data:image\/|https:\/\/|assets\/)/.test(l.logo)?`<img class="logo-mini" src="${esc(l.logo)}" alt="">`:"";return foto+logo}
+const imgF = (u,lazy=1) => u?`<img class="foto" src="${esc(u)}" alt="" ${lazy?'loading="lazy" ':''}decoding="async" onerror="this.remove()">`:"";
+function portada(l,salt,w=500){const propia=l.foto&&/^(data:image\/|https:\/\/)/.test(l.foto);const foto=propia?imgF(l.foto):SRG.arte(l,{salt})+imgF(SRG.fotoDe?SRG.fotoDe(l,w):"");const logo=l.logo&&/^(data:image\/|https:\/\/|assets\/)/.test(l.logo)?`<img class="logo-mini" src="${esc(l.logo)}" alt="">`:"";return foto+logo}
 const estrHTML = p => p.n?`<span class="estr">${STAR}${fmt(p.bay,1)} <small>(${p.n})</small></span>`:`<span class="estr"><small>${t("sinRes")}</small></span>`;
 function etis(l,p,extra=""){let e=extra;if(p.ab===true)e+=`<span class="eti abierto"><span class="punto-vivo"></span>${t("abierto")}</span>`;else if(p.ab===false)e+=`<span class="eti cerrado">${t("cerrado")}</span>`;if(p.nuevo)e+=`<span class="eti nuevo">${t("nuevo")}</span>`;if(l.demo)e+=`<span class="eti ej">${t("ejemplo")}</span>`;return`<div class="etis">${e}</div>`}
 const corazon = id => `<button class="corazon${S.fav.includes(id)?" on":""}" data-fav="${esc(id)}" aria-label="${t("guardados")}" aria-pressed="${S.fav.includes(id)}">${HEART}</button>`;
-function etisFoto(l,p,extra=""){let e=extra;if(l.verif)e+=`<span class="eti verif">✓ ${t("verificado")}</span>`;if(p.nuevo)e+=`<span class="eti nuevo">${t("nuevo")}</span>`;if(l.demo)e+=`<span class="eti ej">${t("ejemplo")}</span>`;return`<div class="etis">${e}</div>`}
-function estadoHTML(l,p){if(p.ab==null)return`<div class="estado-l"><span>${t("sinHorario")}</span></div>`;const c=cambio(l,p.ab);return`<div class="estado-l ${p.ab?"ok":"no"}"><i aria-hidden="true"></i><b>${p.ab?t("abiertoYa"):t("cerradoYa")}</b>${c?`<span>· ${esc(c)}</span>`:""}</div>`}
+function etisFoto(l,p,extra="",conEj){let e=extra;if(l.verif)e+=`<span class="eti verif">✓ ${t("verificado")}</span>`;if(p.nuevo)e+=`<span class="eti nuevo">${t("nuevo")}</span>`;if(l.demo&&conEj)e+=`<span class="eti ej">${t("ejemplo")}</span>`;return`<div class="etis">${e}</div>`}
+function estadoHTML(l,p,corto){if(p.ab==null)return`<div class="estado-l"><span>${t("sinHorario")}</span></div>`;const c=cambio(l,p.ab);return`<div class="estado-l ${p.ab?"ok":"no"}"><i aria-hidden="true"></i><b>${p.ab?t(corto?"abierto":"abiertoYa"):t(corto?"cerrado":"cerradoYa")}</b>${c?`<span>· ${esc(c)}</span>`:""}</div>`}
 const opinHTML = p => p.n?`<div class="opin"><span class="estr">${STAR}<b>${fmt(p.bay,1)}</b></span><span>${t("deCinco")} · ${t("res")(p.n)}</span></div>`:`<div class="opin sin">${t("sinRes")}</div>`;
 function card({l,p},opt={}){return`<article class="card rev" data-id="${esc(l.id)}" tabindex="0" role="button" aria-label="${esc(l.nombre)}">
   <div class="portada">${portada(l,opt.salt)}${etisFoto(l,p,opt.pub?`<span class="eti pub">${t("pub")}</span>`:"")}${corazon(l.id)}</div>
   <div class="card-info"><h3>${esc(l.nombre)}</h3>
-  <div class="meta">${esc(RUBROS[l.rubro][S.lang])} · ${t("aMenos")(kmTxt(p.d))}</div>
-  ${estadoHTML(l,p)}${opinHTML(p)}
-  ${l.precio?`<div class="precio">${t("desde")} <b>${precioTxt(l.precio.ars)}</b></div>`:""}
-  <span class="ver-mas">${t("verMas")} <span aria-hidden="true">›</span></span></div></article>`}
-function cardG({g,d}){return`<article class="card rev" data-g="${g.id}" tabindex="0" role="button" aria-label="${esc(g.nombre)}"><div class="portada">${SRG.arte({id:g.id,arte:g.arte,rubro:"gratis"})}<div class="etis"><span class="eti gratis">${t("gratisB")}</span></div></div>
-  <div class="card-info"><h3>${esc(g.nombre)}</h3><div class="meta">${t("aMenos")(kmTxt(d))}</div><p class="desc-g">${esc(g.desc[S.lang])}</p><span class="ver-mas">${t("irAqui")} <span aria-hidden="true">›</span></span></div></article>`}
+  <div class="linea">${p.n?`<span class="estr">${STAR}<b>${fmt(p.bay,1)}</b></span><span class="n-op">(${p.n})</span><span aria-hidden="true">·</span>`:""}${opt.sinRubro?"":`<span>${esc(RUBROS[l.rubro][S.lang])}</span><span aria-hidden="true">·</span>`}<span>${kmTxt(p.d)}</span></div>
+  ${estadoHTML(l,p,1)}
+  ${l.precio?`<div class="precio">${t("desde")} <b>${precioCorto(l.precio.ars)}</b>${S.lang=="es"?` <small>≈ ${usdTxt(l.precio.ars)}</small>`:""}</div>`:""}
+  </div><span class="flecha" aria-hidden="true">›</span></article>`}
+function cardG({g,d}){return`<article class="card rev" data-g="${g.id}" tabindex="0" role="button" aria-label="${esc(g.nombre)}"><div class="portada">${SRG.arte({id:g.id,arte:g.arte,rubro:"gratis"})}${imgF(SRG.fotoGratis?SRG.fotoGratis(g.id):"")}<div class="etis"><span class="eti gratis">${t("gratisB")}</span></div></div>
+  <div class="card-info"><h3>${esc(g.nombre)}</h3><div class="linea"><span>${t("aMenos")(kmTxt(d))}</span></div><p class="desc-g">${esc(g.desc[S.lang])}</p></div><span class="flecha" aria-hidden="true">›</span></article>`}
 const vacio = msg => `<div class="vacio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg><div>${esc(msg)}</div></div>`;
 
 /* ---------- aparición al hacer scroll ---------- */
@@ -99,16 +100,10 @@ function revelar(root=document){root.querySelectorAll(".rev:not(.in)").forEach((
 
 /* ---------- portada animada (hero) ---------- */
 function momento(){const h=Math.floor(ahora().m/60);return h>=6&&h<13?"dia":h>=13&&h<18?"tarde":h>=18&&h<21?"atardecer":"noche"}
-function hero(){const m=momento(),h=Math.floor(ahora().m/60);$("#hero").dataset.momento=m;
+function hero(){const h=Math.floor(ahora().m/60);
   $("#saludo").textContent=(h<13&&h>=5?t("saludo").m:h<20&&h>=13?t("saludo").t:t("saludo").n)+" · San Rafael";
-  const pos={dia:[1080,150,58],tarde:[1180,250,62],atardecer:[1000,420,80],noche:[1120,120,36]}[m];
-  for(const id of["hSolC","hSolD"]){const c=$("#"+id);c.setAttribute("cx",pos[0]);c.setAttribute("cy",pos[1]);if(id=="hSolD")c.setAttribute("r",pos[2])}
-  if(!hero.listo){hero.listo=1;let r=7,rand=()=>(r=(r*16807)%2147483647)/2147483647;
-    let st="";for(let i=0;i<90;i++)st+=`<circle class="estrella" cx="${(rand()*1440).toFixed(0)}" cy="${(rand()*300).toFixed(0)}" r="${(rand()*1.6+.4).toFixed(1)}" fill="#fff" style="animation-delay:-${(rand()*3).toFixed(1)}s"/>`;$("#hEstrellas").innerHTML=st;
-    let al="";for(const[x0,x1,y,n]of[[380,600,452,9],[840,1060,452,9],[260,380,500,4],[1080,1200,500,4]])for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1)+rand()*8,hh=60+rand()*44;al+=`<rect x="${x-2}" y="${y-10}" width="4" height="14" fill="#4A2E1C"/><ellipse class="alamo" style="animation-delay:-${(rand()*5).toFixed(1)}s" cx="${x}" cy="${y-10-hh/2}" rx="${8+rand()*3}" ry="${hh/2}"/>`}
-    $("#hAlamos").innerHTML=al}
-  $("#hEstrellas").style.display=m=="noche"?"":"none"}
-let rafP=0;function parallax(){if(rafP)return;rafP=requestAnimationFrame(()=>{rafP=0;$("#barra").classList.toggle("solida",S.vista!="explorar"||scrollY>($("#hero").offsetHeight-90))})}
+  const f=$("#heroFoto");if(f&&!f.getAttribute("src")&&SRG.fotoUrl){f.onload=()=>f.classList.add("lista");f.onerror=()=>f.remove();f.src=SRG.fotoUrl("hero",960)}}
+let rafP=0;function parallax(){if(rafP)return;rafP=requestAnimationFrame(()=>{rafP=0;$("#barra").classList.toggle("solida",S.vista!="explorar"||scrollY>60)})}
 addEventListener("scroll",parallax,{passive:true});
 
 /* ---------- inicio ---------- */
@@ -117,22 +112,22 @@ function renderInicio(){hero();
   const CAT_ARTE={comer:"asado",dormir:"cabana",excursiones:"rafting",bodegas:"vinedo",comercios:"regionales",gratis:"lago"};
   const MAPA_I='<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/>',LISTA_I='<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>';
   const sv=x=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;
-  $("#cats").innerHTML=Object.keys(RUBROS).map(r=>`<button class="cat" data-cat="${r}" style="--c:${RUBROS[r].c}">${SRG.arte({id:"cat-"+r,arte:CAT_ARTE[r],rubro:r},{momento:r=="dormir"?"atardecer":r=="gratis"?"tarde":"dia"})}<i>${ico(r,22)}</i><span><b>${RUBROS[r][S.lang]}</b><small>${RUBROS[r].sub[S.lang]}</small></span></button>`).join("")
+  $("#cats").innerHTML=Object.keys(RUBROS).map(r=>`<button class="cat" data-cat="${r}" style="--c:${RUBROS[r].c}">${SRG.arte({id:"cat-"+r,arte:CAT_ARTE[r],rubro:r},{momento:r=="dormir"?"atardecer":r=="gratis"?"tarde":"dia"})}${imgF(SRG.fotoRubro?SRG.fotoRubro(r,500):"",0)}<i>${ico(r,22)}</i><span><b>${RUBROS[r][S.lang]}</b><small>${RUBROS[r].sub[S.lang]}</small></span></button>`).join("")
     +`<a class="cat cat-plano" href="#mapa" style="--c:var(--pri)"><i>${sv(MAPA_I)}</i><span><b>${t("tMapa")}</b><small>${t("tMapaS")}</small></span></a>`
     +`<a class="cat cat-plano osc" href="#lista" style="--c:var(--sol)"><i>${sv(LISTA_I)}</i><span><b>${t("tTodos")}</b><small>${t("tTodosS")}</small></span></a>`;
-  $("#cAbiertos").innerHTML=ab.slice(0,3).map(x=>card(x)).join("")||vacio(t("vacio"));$("#bVerAb").textContent=t("verAb")(ab.length);$("#bVerAb").hidden=ab.length<=3;
+  $("#cAbiertos").innerHTML=ab.slice(0,8).map(x=>card(x)).join("");$("#bAbiertos").hidden=!ab.length;$("#bVerAb").textContent=t("verTodos")(ab.length);
   const dia=hoyStr(),M=medias(todos());
   const dest=todos().filter(l=>l.plan=="destacado"||l.plan=="premium").sort((a,b)=>(b.plan=="premium")-(a.plan=="premium")||hash(a.id+dia+"d")-hash(b.id+dia+"d"));
-  $("#bDest").hidden=!dest.length;$("#cDest").innerHTML=dest.slice(0,3).map(l=>card({l,p:puntaje(l,M)},{pub:1,salt:"d"})).join("");
-  const gl=gratisLista({rubro:"todo",q:"",at:[]});$("#cGratis").innerHTML=gl.slice(0,3).map(cardG).join("");$("#bVerGr").textContent=t("verGr")(gl.length);$("#bVerGr").hidden=gl.length<=3;
+  $("#bDest").hidden=!dest.length;$("#cDest").innerHTML=dest.slice(0,8).map(l=>card({l,p:puntaje(l,M)},{pub:1,salt:"d"})).join("");
+  const gl=gratisLista({rubro:"todo",q:"",at:[]});$("#cGratis").innerHTML=gl.map(cardG).join("");$("#bVerGr").textContent=t("verTodos")(gl.length);
   if(S.vista=="lista")renderGuia();revelar()}
 function renderGuia(){const it=lista(),g=gratisLista();
   $("#listaT").textContent=S.q?t("resPara")(S.q):S.rubro!="todo"?RUBROS[S.rubro][S.lang]:S.abierto?t("abiertosT"):t("todosLug");
   $("#busqAct").innerHTML=S.q?`<button class="btn" id="bBorrarQ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>${t("borrarBusq")}</button>`:"";
   if(S.q)$("#bBorrarQ").onclick=()=>{S.q="";$("#q").value="";renderGuia()};
-  $("#fAbierto").setAttribute("aria-pressed",S.abierto);
+  $("#fAbierto").setAttribute("aria-pressed",S.abierto);const nf=S.at.length+(S.orden!="rec")+(S.ref!="centro");$("#nFiltros").textContent=nf;$("#nFiltros").hidden=!nf;
   $("#conteo").textContent=t("lugares")(S.rubro=="gratis"?g.length:it.length+g.length);
-  $("#grilla").innerHTML=(S.rubro=="gratis"?"":it.map(x=>card(x)).join(""))+g.map(cardG).join("")||vacio(t("vacio"));
+  $("#grilla").innerHTML=(S.rubro=="gratis"?"":it.map(x=>card(x,{sinRubro:S.rubro!="todo"})).join(""))+g.map(cardG).join("")||vacio(t("vacio"));
   $$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.r==S.rubro));
   revelar($("#grilla"))}
 function chipsHTML(){return[`<button class="chip todo" data-r="todo" aria-pressed="${S.rubro=="todo"}">${t("todo")}</button>`,...Object.keys(RUBROS).map(r=>`<button class="chip" data-r="${r}" aria-pressed="${S.rubro==r}" style="--c:${RUBROS[r].c}"><i>${ico(r,14)}</i>${esc(RUBROS[r][S.lang])}</button>`)].join("")}
@@ -149,8 +144,8 @@ $("#bIdioma").innerHTML=S.lang=="es"?'<span class="cod">EN</span><span class="la
 let sugAct=-1;
 function sugerir(){const q=$("#q").value.trim(),box=$("#sugerencias");if(!q){box.classList.remove("on");return}
   const it=lista({q,rubro:"todo",abierto:false,at:[]}).slice(0,5),g=gratisLista({q,rubro:"todo",at:[]}).slice(0,2);sugAct=-1;
-  box.innerHTML=it.map(x=>`<button class="sug" data-id="${esc(x.l.id)}" role="option"><span class="mini">${x.l.foto?`<img src="${esc(x.l.foto)}" alt="">`:SRG.arte(x.l,{salt:"s"})}</span><span><b>${esc(x.l.nombre)}</b><small>${esc(RUBROS[x.l.rubro][S.lang])} · ${kmTxt(x.p.d)}${x.p.n?" · ★ "+fmt(x.p.bay,1):""}</small></span></button>`).join("")
-   +g.map(x=>`<button class="sug" data-g="${x.g.id}" role="option"><span class="mini">${SRG.arte({id:x.g.id,arte:x.g.arte},{salt:"s"})}</span><span><b>${esc(x.g.nombre)}</b><small>${t("gratisB")} · ${kmTxt(x.d)}</small></span></button>`).join("")
+  box.innerHTML=it.map(x=>`<button class="sug" data-id="${esc(x.l.id)}" role="option"><span class="mini">${portada(x.l,"s",330)}</span><span><b>${esc(x.l.nombre)}</b><small>${esc(RUBROS[x.l.rubro][S.lang])} · ${kmTxt(x.p.d)}${x.p.n?" · ★ "+fmt(x.p.bay,1):""}</small></span></button>`).join("")
+   +g.map(x=>`<button class="sug" data-g="${x.g.id}" role="option"><span class="mini">${SRG.arte({id:x.g.id,arte:x.g.arte},{salt:"s"})}${imgF(SRG.fotoGratis?SRG.fotoGratis(x.g.id,330):"")}</span><span><b>${esc(x.g.nombre)}</b><small>${t("gratisB")} · ${kmTxt(x.d)}</small></span></button>`).join("")
    +`<button class="sug-todos" data-todos>${it.length||g.length?t("enter"):t("vacio")} →</button>`;box.classList.add("on")}
 function irLista(r){S.rubro=r||"todo";const h="lista"+(S.rubro!="todo"?"-"+S.rubro:"");if(location.hash=="#"+h){mostrar("lista");renderGuia();scrollTo({top:0,behavior:"instant"})}else location.hash=h}
 function buscar(){S.q=$("#q").value.trim();$("#sugerencias").classList.remove("on");$("#q").blur();S.abierto=false;irLista("todo")}
@@ -177,10 +172,11 @@ document.addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(
   const at=e.target.closest("[data-at]");if(at){const k=at.dataset.at,i=S.at.indexOf(k);if(i>=0)S.at.splice(i,1);else S.at.push(k);at.setAttribute("aria-pressed",i<0);renderGuia();if(mapa)renderMapa();return}
   if(e.target.closest("[data-abiertos]")){e.preventDefault();S.q="";$("#q").value="";S.abierto=true;$$("[data-ab]").forEach(x=>x.setAttribute("aria-pressed",true));irLista("todo")}});
 document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card[role=button]")){e.preventDefault();e.target.click()}});
-$("#fAbierto").onclick=()=>{S.abierto=!S.abierto;$("#fAbierto").setAttribute("aria-pressed",S.abierto);$$("[data-ab]").forEach(x=>x.setAttribute("aria-pressed",S.abierto));renderGuia();if(mapa)renderMapa()};
+$("#bFiltros").onclick=()=>{const b=$("#bFiltros"),on=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",on);$("#filtrosMas").hidden=!on};
 $("#fOrden").onchange=e=>{S.orden=e.target.value;renderGuia()};
 function ayuda(){abrirHoja(`<div class="f-cuerpo hoja-ayuda"><div class="f-top"><button data-cerrar class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("volver")}</span></button></div><h2>${t("ayudaT")}</h2><ol>${t("ayudaP").map(([a,b],i)=>`<li><b class="n">${i+1}</b><span><b>${esc(a)}</b>${esc(b)}</span></li>`).join("")}</ol><p>${esc(t("ayudaFin"))}</p><button class="btn pri ancho grande" data-cerrar>${t("entendido")}</button></div>`)}
 $("#bAyuda").onclick=ayuda;
+$("#bCreditos").onclick=()=>abrirHoja(`<div class="f-cuerpo hoja-ayuda"><div class="f-top"><button data-cerrar class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("volver")}</span></button></div><h2>${t("creditosT")}</h2><p>${esc(t("creditosS"))}</p><ul class="creditos">${(SRG.creditosFotos?SRG.creditosFotos():[]).map(c=>`<li><a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.t)}</a> · ${esc(c.a)} · ${esc(c.l)}</li>`).join("")}</ul><button class="btn pri ancho grande" data-cerrar>${t("listo")}</button></div>`);
 $("#fRef").onchange=e=>ponerRef(e.target.value);
 function ponerRef(v){S.ref=v;$("#fRef").value=v;
   if(REFS[v].p){S.refP=REFS[v].p;renderGuia();if(mapa){renderMapa();mapa.flyTo(S.refP,v=="centro"?14:12,{duration:.8})}}
@@ -210,8 +206,8 @@ function renderMapa(encuadrar){if(!mapa)return;const it=S.rubro=="gratis"?[]:lis
   for(const x of it){const m=L.marker([x.l.lat,x.l.lng],{icon:pinIcon(x,S.act==x.l.id),title:x.l.nombre,riseOnHover:true});m.on("click",()=>activar(x.l.id,true));m._x=x;marcas[x.l.id]=m;grupo.addLayer(m)}
   for(const x of g){const m=L.marker([x.g.lat,x.g.lng],{icon:pinIcon(x,S.act==x.g.id),title:x.g.nombre});m.on("click",()=>activar(x.g.id,true));m._x=x;marcas[x.g.id]=m;capaG.addLayer(m)}
   yoM.setLatLng(S.refP);
-  $("#mapaCards").innerHTML=it.map(x=>`<button class="mcard" data-mc="${esc(x.l.id)}"><span class="mini">${x.l.foto?`<img src="${esc(x.l.foto)}" alt="">`:SRG.arte(x.l,{salt:"m"})}</span><span><h3>${esc(x.l.nombre)}</h3><span class="meta">${estrHTML(x.p)}</span><div class="meta">${esc(RUBROS[x.l.rubro][S.lang])} · ${kmTxt(x.p.d)}${x.p.ab===true?" · "+t("abierto"):x.p.ab===false?" · "+t("cerrado"):""}</div></span></button>`).join("")
-    +g.map(x=>`<button class="mcard" data-mc="${x.g.id}" data-gr="1"><span class="mini">${SRG.arte({id:x.g.id,arte:x.g.arte},{salt:"m"})}</span><span><h3>${esc(x.g.nombre)}</h3><div class="meta">${t("gratisB")} · ${kmTxt(x.d)}</div></span></button>`).join("");
+  $("#mapaCards").innerHTML=it.map(x=>`<button class="mcard" data-mc="${esc(x.l.id)}"><span class="mini">${portada(x.l,"m",330)}</span><span><h3>${esc(x.l.nombre)}</h3><span class="meta">${estrHTML(x.p)}</span><div class="meta">${esc(RUBROS[x.l.rubro][S.lang])} · ${kmTxt(x.p.d)}${x.p.ab===true?" · "+t("abierto"):x.p.ab===false?" · "+t("cerrado"):""}</div></span></button>`).join("")
+    +g.map(x=>`<button class="mcard" data-mc="${x.g.id}" data-gr="1"><span class="mini">${SRG.arte({id:x.g.id,arte:x.g.arte},{salt:"m"})}${imgF(SRG.fotoGratis?SRG.fotoGratis(x.g.id,330):"")}</span><span><h3>${esc(x.g.nombre)}</h3><div class="meta">${t("gratisB")} · ${kmTxt(x.d)}</div></span></button>`).join("");
   if(obsCards)obsCards.disconnect();
   const t0=Date.now();obsCards=new IntersectionObserver(es=>{if(Date.now()-t0<800)return;for(const e of es)if(e.isIntersecting&&!activar.desdePin)activar(e.target.dataset.mc,false)},{root:$("#mapaCards"),threshold:.75});
   $$("#mapaCards .mcard").forEach(c=>obsCards.observe(c));
@@ -241,10 +237,10 @@ function abrir(id){const l=todos().find(x=>x.id==id);if(!l)return;
   const desc=(l.desc&&(l.desc[S.lang]||l.desc.es))||"",{d:hoy}=ahora();
   const horas=l.horario&&l.horario.length?[1,2,3,4,5,6,0].map(d=>{const r=l.horario.filter(x=>x.d.includes(d));return`<div class="${d==hoy?"hoy":""}"><span>${t("dias")[d]}</span><span>${r.length?r.some(x=>x.a==x.c)?t("h24"):r.map(x=>x.a+" – "+x.c).join(" · "):t("cerradoDia")}</span></div>`}).join(""):`<p>${t("sinHorario")}</p>`;
   const logo=l.logo&&/^(data:image\/|https:\/\/|assets\/)/.test(l.logo)?`<img class="f-logo" src="${esc(l.logo)}" alt="Logo de ${esc(l.nombre)}">`:"";
-  abrirHoja(`<div class="f-portada">${l.foto&&/^(data:image\/|https:\/\/)/.test(l.foto)?`<img class="foto" src="${esc(l.foto)}" alt="">`:SRG.arte(l,{salt:"f"})}
+  abrirHoja(`<div class="f-portada">${l.foto&&/^(data:image\/|https:\/\/)/.test(l.foto)?imgF(l.foto,0):SRG.arte(l,{salt:"f"})+imgF(SRG.fotoDe?SRG.fotoDe(l,960):"",0)}
    <div class="f-top"><button data-cerrar class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("volver")}</span></button><div><button id="fCopiar" aria-label="${t("compartir")}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>${corazon(l.id)}</div></div></div>
   <div class="f-cuerpo">${logo}
-   <div class="etis" style="position:static;margin-bottom:10px">${etisFoto(l,p).replace(/^<div class="etis">|<\/div>$/g,"")}</div>
+   <div class="etis" style="position:static;margin-bottom:10px">${etisFoto(l,p,"",1).replace(/^<div class="etis">|<\/div>$/g,"")}</div>
    <h2>${esc(l.nombre)}</h2><p class="f-sub">${esc(RUBROS[l.rubro][S.lang])} · ${kmTxt(p.d)} · ${esc(REFS[S.ref]?.[S.lang]||"")}</p>
    ${l.verif?`<p class="f-verif"><b>✓ ${t("verificado")}</b> ${esc(t("verifExp")(fechaTxt(l.verif)))}</p>`:""}
    <button class="btn escuchar" id="fEscuchar" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>${t("escuchar")}</span></button>
@@ -271,7 +267,7 @@ function abrir(id){const l=todos().find(x=>x.id==id);if(!l)return;
    <div class="f-acc"><a class="btn wa" data-c="wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA}<span>WhatsApp</span></a>
     ${l.tel?`<a class="btn tel" data-c="tel" href="${esc(tel)}"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>${t("llamar")}</span></a>`:""}
     <button class="btn pri" data-c="ruta" id="fLlegar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg><span>${t("irAqui")}</span></button></div>
-  </div>`,()=>{const h=$("#fichaHoja"),img=h.querySelector(".f-portada .arte,.f-portada .foto");if(img)img.style.transform=`translateY(${h.scrollTop*.35}px)`});
+  </div>`,()=>{const h=$("#fichaHoja"),img=h.querySelector(".f-portada .foto")||h.querySelector(".f-portada .arte");if(img)img.style.transform=`translateY(${h.scrollTop*.35}px)`});
   setTimeout(()=>$$("#fichaHoja .barras b").forEach(b=>b.style.width=b.dataset.w+"%"),250);
   let est=0;$("#estr").onclick=e=>{const b=e.target.closest("button");if(!b)return;est=+b.dataset.e;$$("#estr button").forEach(x=>x.classList.toggle("on",+x.dataset.e<=est))};
   $("#fRes").onsubmit=async e=>{e.preventDefault();if(!est)return toast(t("elegiEst"));const ya=LS.get("yaRes",[]);if(ya.includes(id))return toast(t("yaRes"));
@@ -287,10 +283,10 @@ function abrir(id){const l=todos().find(x=>x.id==id);if(!l)return;
     if(!tilesOk)$("#fMapa").style.background="repeating-linear-gradient(0deg,transparent 0 39px,var(--line) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px)";
     L.marker([l.lat,l.lng],{icon:pinIcon({l,p},true)}).addTo(miniF)}catch(e){console.warn(e)}}),420)}
 function abrirG(id){const g=GRATIS.find(x=>x.id==id);if(!g)return;const d=km(S.refP,[g.lat,g.lng]);
-  abrirHoja(`<div class="f-portada">${SRG.arte({id:g.id,arte:g.arte},{salt:"f"})}<div class="f-top"><button data-cerrar class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("volver")}</span></button></div></div>
+  abrirHoja(`<div class="f-portada">${SRG.arte({id:g.id,arte:g.arte},{salt:"f"})}${imgF(SRG.fotoGratis?SRG.fotoGratis(g.id,960):"",0)}<div class="f-top"><button data-cerrar class="volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t("volver")}</span></button></div></div>
    <div class="f-cuerpo"><div class="etis" style="position:static;margin-bottom:10px"><span class="eti gratis">${t("gratisB")}</span></div><h2>${esc(g.nombre)}</h2><p class="f-sub">${kmTxt(d)} · ${esc(REFS[S.ref]?.[S.lang]||"")}</p>
    <section class="f-sec"><p>${esc(g.desc[S.lang])}</p><p class="expl">${esc(t("gratisS"))}</p></section>
-   <div class="f-acc"><button class="btn pri" style="flex:1" id="gLlegar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg><span>${t("irAqui")}</span></button></div></div>`,()=>{const h=$("#fichaHoja"),img=h.querySelector(".f-portada .arte");if(img)img.style.transform=`translateY(${h.scrollTop*.35}px)`});$("#gLlegar").onclick=()=>irA({id:g.id,gratis:1,nombre:g.nombre,lat:g.lat,lng:g.lng})}
+   <div class="f-acc"><button class="btn pri" style="flex:1" id="gLlegar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg><span>${t("irAqui")}</span></button></div></div>`,()=>{const h=$("#fichaHoja"),img=h.querySelector(".f-portada .foto")||h.querySelector(".f-portada .arte");if(img)img.style.transform=`translateY(${h.scrollTop*.35}px)`});$("#gLlegar").onclick=()=>irA({id:g.id,gratis:1,nombre:g.nombre,lat:g.lat,lng:g.lng})}
 
 /* ---------- datos compartidos (db de Claude) con respaldo local ---------- */
 let db=null,ses=LS.get("ses",null);if(!ses){ses=Math.random().toString(36).slice(2,10);LS.set("ses",ses)}
@@ -313,7 +309,7 @@ async function conectar(){try{if(!window.claude||!claude.use)return;db=await cla
   if(S.vista=="panel"&&SRG.panel)SRG.panel.refrescar()}catch(e){db=null;S.modo="local"}}
 
 /* ---------- rutas ---------- */
-function mostrar(v){S.vista=v;document.body.dataset.vista=v;$$(".vista").forEach(s=>s.hidden=s.dataset.vista!=v);$$("[data-v]").forEach(a=>a.classList.toggle("activo",a.dataset.v==v));
+function mostrar(v){if(S.vista!=v){const n=$(`.vista[data-vista="${v}"]`);if(n){n.classList.remove("entra");void n.offsetWidth;n.classList.add("entra")}}S.vista=v;document.body.dataset.vista=v;$$(".vista").forEach(s=>s.hidden=s.dataset.vista!=v);$$("[data-v]").forEach(a=>a.classList.toggle("activo",a.dataset.v==v));
   if(v=="mapa"){iniciarMapa();setTimeout(()=>{mapa&&mapa.invalidateSize()},60)}
   if(v=="lista")renderGuia();if(v=="guardados")renderGuardados();if(v=="panel"&&SRG.panel)cargarL().then(()=>S.vista=="panel"&&SRG.panel.render());if(v=="sumate"&&SRG.sumate)SRG.sumate.render();parallax()}
 function ruta(){const h=decodeURIComponent(location.hash.slice(1));
@@ -322,6 +318,7 @@ function ruta(){const h=decodeURIComponent(location.hash.slice(1));
   const rAnt=S.rubro;if(h=="lista"||h.startsWith("lista-")){const r=h.slice(6);S.rubro=RUBROS[r]?r:"todo"}
   const v=["explorar","mapa","guardados","panel","sumate"].includes(h)?h:h=="guia"||h=="lista"||h.startsWith("lista-")?"lista":"explorar";const cambia=v!=S.vista||!document.body.dataset.vista||rAnt!=S.rubro;if(cambia||v!="lista")mostrar(v);if(cambia)scrollTo({top:0,behavior:"instant"})}
 addEventListener("hashchange",ruta);
+addEventListener("resize",()=>{clearTimeout(ruta.rz);ruta.rz=setTimeout(()=>{if(mapa&&S.vista=="mapa")mapa.invalidateSize()},150)});
 
 /* ---------- ajustes ---------- */
 $("#bIdioma").onclick=()=>{S.lang=S.lang=="es"?"en":"es";LS.set("lang",S.lang);renderTodo()};

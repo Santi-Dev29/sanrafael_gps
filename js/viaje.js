@@ -21,32 +21,31 @@ async function cargarClima(){
   pidiendo = false; renderClima()}
 function nombreDia(f,i){if(i==0)return t("hoy");if(i==1)return t("manana");const[y,m,d]=f.split("-").map(Number);return t("dias")[new Date(y,m-1,d).getDay()]}
 function renderClima(){const box=$("#clima");if(!box)return;
-  if(!clima){box.innerHTML=`<h3>${t("climaT")}</h3><p class="hoy-nota">${t("climaCargando")}</p>`;return}
-  if(clima.error||!clima.d){box.innerHTML=`<h3>${t("climaT")}</h3><p class="hoy-nota">${t("climaErr")}</p>`;return}
+  if(!clima||clima.error||!clima.d){box.hidden=true;return}
+  box.hidden=false;
   const d=clima.d.daily,cur=clima.d.current,dias=d.time.slice(0,3);
-  const ahoraW=cur?WMO(cur.weather_code):null;
+  const ahoraW=cur?WMO(cur.weather_code):WMO(d.weather_code[0]);
   const max=d.temperature_2m_max[0],min=d.temperature_2m_min[0],ll=d.precipitation_probability_max[0];
   const aviso=max>=34?t("calor"):ll>=60?t("lluviaA"):min<=3?t("frio"):"";
-  const hora=new Date(clima.t).toLocaleTimeString(es()?"es-AR":"en-US",{hour:"2-digit",minute:"2-digit"});
-  box.innerHTML=`<h3>${t("climaT")}</h3>
-   ${cur?`<div class="clima-ya"><span class="clima-ico" aria-hidden="true">${ahoraW[1]}</span><span><b>${Math.round(cur.temperature_2m)}°</b><small>${t("ahoraC")} · ${t("wmo")[ahoraW[0]]}</small></span></div>`:""}
-   <ul class="clima-dias">${dias.map((f,i)=>{const w=WMO(d.weather_code[i]);return`<li><b>${esc(nombreDia(f,i))}</b><span class="clima-ico" aria-hidden="true">${w[1]}</span><span>${t("wmo")[w[0]]}</span><span class="tmp"><b>${Math.round(d.temperature_2m_max[i])}°</b> / ${Math.round(d.temperature_2m_min[i])}°</span>${d.precipitation_probability_max[i]>=20?`<small>${t("lluviaP")(d.precipitation_probability_max[i])}</small>`:""}</li>`}).join("")}</ul>
-   ${aviso?`<p class="hoy-aviso">${esc(aviso)}</p>`:""}
-   <p class="hoy-nota">${t("climaAct")(hora)} · Open-Meteo</p>`}
+  box.innerHTML=`<div class="clima-ya"><span class="clima-ico" aria-hidden="true">${ahoraW[1]}</span><span><b>${Math.round(cur?cur.temperature_2m:max)}°</b><small>${t("wmo")[ahoraW[0]]}</small></span></div>
+   <ul class="clima-dias">${dias.map((f,i)=>{const w=WMO(d.weather_code[i]);return`<li><b>${esc(nombreDia(f,i))}</b><span class="clima-ico" aria-hidden="true">${w[1]}</span><span class="tmp"><b>${Math.round(d.temperature_2m_max[i])}°</b> ${Math.round(d.temperature_2m_min[i])}°</span></li>`}).join("")}</ul>
+   ${aviso?`<p class="hoy-aviso">${esc(aviso)}</p>`:""}`}
 
 /* ---------- rutas ---------- */
 function renderRutas(){const box=$("#rutas");if(!box)return;const R=SRG.RUTAS||{lista:[]};const fecha=R.fecha?A.fechaTxt(R.fecha):"";
+  const ico='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>';
+  if(!R.fecha){box.innerHTML=`<div class="rutas-corto"><span class="ic">${ico}</span><p>${esc(t("rutasCorto"))}</p></div>${C.RUTAS_OFICIAL?`<a class="btn ancho" href="${esc(C.RUTAS_OFICIAL)}" target="_blank" rel="noopener">${t("rutasOf")} ↗</a>`:""}`;return}
   box.innerHTML=`<h3>${t("rutasT")}</h3>
-   <ul class="rutas">${R.lista.map(r=>{const e=R.fecha?r.estado:"consultar";return`<li class="r-${esc(e)}"><i aria-hidden="true"></i><span><b>${esc(r.ruta)}</b> ${esc(r.tramo[S.lang]||r.tramo.es)}</span><em>${esc(t("estR")[e]||e)}</em></li>`}).join("")}</ul>
-   <p class="hoy-nota">${R.fecha?esc(t("rutasAct")(fecha)):esc(t("rutasSin"))}</p>
+   <ul class="rutas">${R.lista.map(r=>`<li class="r-${esc(r.estado)}"><i aria-hidden="true"></i><span><b>${esc(r.ruta)}</b> ${esc(r.tramo[S.lang]||r.tramo.es)}</span><em>${esc(t("estR")[r.estado]||r.estado)}</em></li>`).join("")}</ul>
+   <p class="hoy-nota">${esc(t("rutasAct")(fecha))}</p>
    ${C.RUTAS_OFICIAL?`<a class="btn ancho" href="${esc(C.RUTAS_OFICIAL)}" target="_blank" rel="noopener">${t("rutasOf")} ↗</a>`:""}`}
 
 /* ---------- recorridos ---------- */
-const REC_ARTE = ["plaza","lago","canon"];
+const REC_ARTE = ["plaza","lago","canon"], REC_FOTO = ["plaza","lago","canon"];
 function renderRecorridos(){const box=$("#cRec");if(!box)return;const D=SRG.RECORRIDOS||[];
   box.innerHTML=D.map((_,i)=>{const n=i+1,par=D.slice(0,n).reduce((a,d)=>a+d.paradas.length,0);
-    return`<button class="rec" data-rec="${n}"><span class="rec-arte">${SRG.arte({id:"rec-"+n,arte:REC_ARTE[i]||"vinedo",rubro:"gratis"},{momento:["dia","tarde","atardecer"][i]||"dia"})}<b class="rec-n">${n}</b></span>
-     <span class="rec-txt"><b>${esc(t("recN")(n))}</b><small>${D.slice(0,n).map(d=>esc(d.titulo[S.lang])).join(" + ")}</small><span class="ver-mas">${t("recVer")} · ${t("recParadas")(par)} <span aria-hidden="true">›</span></span></span></button>`}).join("")}
+    return`<button class="rec" data-rec="${n}"><span class="rec-arte">${SRG.arte({id:"rec-"+n,arte:REC_ARTE[i]||"vinedo",rubro:"gratis"},{momento:["dia","tarde","atardecer"][i]||"dia"})}${SRG.fotoUrl?`<img class="foto" src="${esc(SRG.fotoUrl(REC_FOTO[i]||"vinedo"))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<b class="rec-n">${n}</b></span>
+     <span class="rec-txt"><b>${esc(t("recN")(n))}</b><small>${D.slice(0,n).map(d=>esc(d.titulo[S.lang])).join(" + ")}</small><span class="rec-pie">${t("recParadas")(par)} · ${t("recVer")} ›</span></span></button>`}).join("")}
 function abrirRec(n){const D=(SRG.RECORRIDOS||[]).slice(0,n);const R=SRG.RUBROS;
   const texto=[t("recN")(n)+"."];
   const html=D.map((d,i)=>{texto.push(t("diaN")(i+1)+": "+d.titulo[S.lang]+".");if(d.aviso)texto.push(d.aviso[S.lang]);

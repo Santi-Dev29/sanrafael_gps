@@ -2,7 +2,7 @@
    Guarda la web en el teléfono la primera vez que se abre. Después, si no hay señal
    (Cañón del Atuel, Valle Grande), muestra lo último que se vio.
    Al cambiar archivos de la web, subí el número de VERSION para que los teléfonos se actualicen. */
-const VERSION = "srgps-alpha6-1";
+const VERSION = "srgps-alpha6-2";
 const BASE = ["./","index.html","manifest.webmanifest","css/app.css",
   "js/data.js","js/art.js","js/fotos.js","js/app.js","js/sumate.js","js/nav.js","js/panel.js","js/viaje.js",
   "lib/qrcode.js","lib/leaflet/leaflet.js","lib/leaflet/leaflet.css","lib/leaflet/leaflet.markercluster.js","lib/leaflet/MarkerCluster.css",

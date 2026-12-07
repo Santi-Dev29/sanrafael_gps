@@ -896,3 +896,7 @@ img.foto{background:var(--bg2)}
 .cab-sec{flex-wrap:wrap;column-gap:12px;row-gap:0}
 .cab-sec>div{flex:1 1 220px}
 .ver-todos{margin-left:auto}
+/* clima: los 3 días van debajo de la temperatura (antes se encimaban los nombres) */
+#clima{grid-template-columns:1fr}
+#clima .clima-dias{grid-column:1/-1}
+#clima .clima-dias li>b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

@@ -103,7 +103,11 @@ function pasos(tit,lista){A.abrirHoja(`<div class="f-cuerpo hoja-ayuda"><div cla
 $("#bInstalarIr").onclick=async()=>{
   if(promptInst){promptInst.prompt();try{await promptInst.userChoice}catch(e){}promptInst=null;mostrarInstalar();return}
   if(esIOS)pasos(t("instalarIosT"),t("instalarIos"));else pasos(t("instalarOtroT"),t("instalarOtro"))};
-if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  /* si llega una versión nueva de la web, recargar una vez sola para mostrarla */
+  const habia=!!navigator.serviceWorker.controller;let recargada=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(habia&&!recargada){recargada=true;location.reload()}});
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}
 
 /* ---------- render ---------- */
 function render(){renderClima();renderRutas();renderRecorridos();mostrarInstalar();contraste(LS.get("contraste",false))}
